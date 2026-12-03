@@ -1,0 +1,8 @@
+# Lo que NO va al repo
+salida/
+logs/
+node_modules/
+__pycache__/
+*.zip
+skill-videos/automatizacion/canales/autorizado.json
+.claude/

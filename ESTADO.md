@@ -1,0 +1,56 @@
+# Por Dentro: dónde va esto
+
+> Si eres Claude y llegas aquí: lee este archivo entero. Última actualización: 3 de diciembre de 2026.
+> **Aquí solo se toca este canal.** Curiosidades Animadas (`Desktop/Videos Claude Code/skill-videos-github/`) y Círculo
+> Cerrado son de otras conversaciones: no se tocan. De ellos solo se copió maquinaria.
+
+## Qué es
+
+Canal de vídeos verticales de ~90 s que explican **cómo son por dentro objetos reales** (cargador, enchufe, placa con
+sus componentes…). Estética del vídeo de referencia `Downloads/videoplayback (6).mp4` (cargador enchufado, 94 s):
+3D con aspecto de ilustración, tinta fina, colores planos, **papel crema con grano**, etiquetas con línea, tarjetas de
+datos con ondas, subtítulos arriba con palabra clave de color.
+
+## Cómo funciona (igual que Curiosidades Animadas)
+
+GitHub Actions (repo **público**, gratis), reloj diario a las 5:30 Madrid (`.github/workflows/video-del-dia.yml`):
+`dia.sh` → `generar.sh` (Claude Sonnet con el plan Pro monta el vídeo con la skill) → `subir.mjs` (YouTube, programado).
+PC apagado. Una familia de objetos por día (hogar · tecnologia · cocina).
+
+## Referencias (3/12): 4 vídeos, no solo electrónica
+
+`Downloads/videoplayback (6)` cargador (papel crema) · `(7)` dispensador de agua con célula Peltier · `(10)` túnel de lavado ·
+`(11)` camión de la basura. Los tres últimos son máquinas grandes en habitación/calle, con cortes por la mitad, planos técnicos
+azules, medidores y comparaciones. Por eso `objetos.js` tiene piezas genéricas (caja, cilindro, rueda, engranaje, flecha) y la
+capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/SKILL.md`. Hecho y renderizado: `plantilla/ejemplos/camion-cortado.js` (camión de la basura cortado por la mitad en una calle).
+**Falta** probar que Claude lo monta bien solo en la nube con otro tema.
+
+## Qué hay
+
+- `skill-videos/SKILL.md`: la skill (pasos, objetos, capa 2D, cámara).
+- `skill-videos/plantilla/`: `index.html` (papel, subtítulos arriba), `escena.js` (ejemplo de 12 s: cargador → placa →
+  condensador → transistor), `motor/estilo3d.js` (motor de tinta de Curiosidades + luces `papel` y `plano`),
+  `motor/objetos.js` (**nuevo**: objetos reales procedurales + `crearCapa`: etiquetas y tarjetas).
+- `skill-videos/automatizacion/`: scripts copiados y adaptados (`generar.sh` sin 2D/3D ni modelos, duración 75–100 s,
+  `prompt.md` nuevo, `canales/como-se-hace.md` el brief).
+- `skills-extra/`: hyperframes y media-use (copiadas).
+
+## Estado (3/12)
+
+- **Hecho:** estructura, motor de objetos, capa 2D, página con papel y subtítulos, brief, skill, workflow adaptado.
+- **Visto en pantalla (3/12, navegador local):** la escena de muestra carga sin errores: tinta, papel crema, subtítulos
+  arriba con palabra de color, etiquetas con línea, tarjetas con onda y la placa con todas sus piezas se reconocen.
+  Calibrado: pared `#fff2dc` sin luz propia (`neutro`, recibe sombra suave), luz `papel` aclarada, viñeta 0,04 y grano al 32 %.
+- **Render real probado (3/12):** HyperFrames 0.10.10 instalado en el PC; `check` con 0 errores y render de 12 s a 30 fps en 20 s
+  (1080×1920, sin voz). Sale como la vista previa: papel crema, tinta, subtítulos de color, etiquetas y tarjetas.
+- **Voz probada (3/12):** guion de prueba de 243 palabras → Gemini (Charon) dio 76 s con transcript por palabra; `subtitulos.mjs` escribió 66 subtítulos con colores. `voz.sh` ya avisa con el rango 75–95 s. (Prueba en el scratchpad, no en el proyecto.)
+- **SIN PROBAR todavía:** sfx, la ejecución completa en GitHub con Claude, el grano de papel de cerca, y los objetos que aún no salen en la escena (resistencia, microondas, móvil con cable).
+- **Truco para ver la página en local:** `python -m http.server 8777 --directory skill-videos/plantilla`, abrir
+  `http://localhost:8777/index.html`, `document.documentElement.style.zoom = 0.3` para verla entera y
+  `__timelines.main.seek(t); __escena.render(t)` para un segundo concreto. Ojo: el navegador cachea los módulos (.js):
+  recarga con `fetch(url, {cache: 'reload'})` antes de `location.reload()`.
+- **Pendiente de Rubén:** nombre del canal, cuenta de Google/YouTube nueva, repo público en GitHub, secretos
+  (`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` con `autorizar.mjs`),
+  y la página de privacidad de la app de Google (en Curiosidades está en `paginas/`). Nunca claves en el chat.
+- **Decisiones por defecto (cambiables):** enchufe europeo tipo F (público en español), 75–95 s, `#shorts`, 5:30 Madrid.
+- Nombre del canal elegido: **Por Dentro** (3/12). La carpeta `Desktop/POR DENTRO YT` es un intento previo abandonado: se puede borrar. `marca/` tiene banner y foto de perfil (el banner ya dice «Por Dentro»).
