@@ -39,7 +39,7 @@ arréglalo; si tras tres intentos sigue roto, para y di qué falló en el últim
 - **`motor/estilo3d.js` no se toca.** Cambias `escena.js`, `claves.json` y las zonas marcadas de `index.html`.
   `motor/objetos.js` solo se amplía (añadir objetos nuevos que falten); no se cambian los existentes.
 - **Nada de `Math.random()` ni de la hora del reloj** en el código del vídeo.
-- **1080×1920 a 60 fps, voz y vídeo entre 75 y 95 s.**
+- **1080×1920 a 30 fps, voz y vídeo entre 75 y 95 s.**
 - **Ninguna coma en pantalla.** Los subtítulos se escriben SIEMPRE con `node subtitulos.mjs`.
 - Avisos normales de `npx hyperframes check` que se dejan: `outside_safe_zone` y `line_unread` en `.sub`,
   `contrast_aa_failure`, `canvas_content_at_edge`, `timeline_track_too_dense`, `KHR_parallel_shader_compile`,
@@ -68,8 +68,11 @@ palabra clave de color (`claves.json`). Encima del 3D: **etiquetas** con línea 
 
 ## Rapidez (no hay GPU)
 
-Usa `npx hyperframes snapshot` para comprobar, y un solo render bueno: `npx hyperframes render --fps 60 -o video.mp4`,
+Usa `npx hyperframes snapshot` para comprobar, y un solo render bueno: `npx hyperframes render --fps 30 -o video.mp4`,
 con `npx hyperframes check` ya limpio.
+
+El render tarda: lánzalo en segundo plano y espera a que acabe, para que no lo corte el límite de tiempo de la orden.
+No subas a 60 fps ni repitas el render por un retoque pequeño.
 
 ## Qué tiene que quedar en la carpeta
 
@@ -80,7 +83,7 @@ con `npx hyperframes check` ya limpio.
 | `claves.json` | `{ "palabra": "n"\|"a"\|"v"\|"r" }`: palabras de color en los subtítulos (sin tildes ni mayúsculas) |
 | `plan.md` | Tabla de planos con segundos, pieza, etiqueta/tarjeta y sonido |
 | `escena.js`, `index.html` | El vídeo |
-| `video.mp4` | 1080×1920, 60 fps, 75–95 s |
+| `video.mp4` | 1080×1920, 30 fps, 75–95 s |
 | `portada.jpg` | Portada vertical (abajo) |
 | `resumen.json` | Lo que sube a YouTube (abajo). **Es JSON**, lo lee un script |
 

@@ -18,7 +18,7 @@ R=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of c
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
 
 [ "$W" = 1080 ] && [ "$H" = 1920 ] && echo "✓ mide 1080×1920" || echo "✗ no mide 1080×1920 (mide ${W}×${H})"
-[ "$R" = "60/1" ] && echo "✓ va a 60 imágenes por segundo" || echo "✗ no va a 60 imágenes por segundo ($R): vuelve a generarlo con --fps 60"
+[ "$R" = "30/1" ] && echo "✓ va a 30 imágenes por segundo" || echo "✗ no va a 30 imágenes por segundo ($R): vuelve a generarlo con --fps 60"
 if ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$V" | grep -q audio; then
   echo "✓ tiene sonido"
 else

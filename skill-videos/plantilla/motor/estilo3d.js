@@ -1565,7 +1565,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
 
   // destinos de render
   const rt = (op = {}) => new THREE.WebGLRenderTarget(ancho, alto, { type: THREE.HalfFloatType, ...op });
-  const rtColor = rt({ samples: 4 });
+  const rtColor = rt({ samples: 0 });
   const mkInfo = () => { const d = new THREE.DepthTexture(ancho, alto); d.type = THREE.FloatType; return new THREE.WebGLRenderTarget(ancho, alto, { type: THREE.UnsignedByteType, depthTexture: d }); };
   const rtInfo = mkInfo();
   const rtA = rt(), rtB = rt();
