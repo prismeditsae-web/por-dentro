@@ -1,0 +1,33 @@
+name: Comprobar YouTube
+
+# A mano: pregunta a YouTube qué canal abren las claves. No hace ni sube ningún vídeo.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  canal:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          cat > canal.mjs <<'JS'
+          const v = (n) => (process.env[n] || "").trim();
+          const t = await (await fetch("https://oauth2.googleapis.com/token", {
+            method: "POST",
+            body: new URLSearchParams({ client_id: v("YT_CLIENT_ID"), client_secret: v("YT_CLIENT_SECRET"),
+              refresh_token: v("YT_REFRESH_TOKEN"), grant_type: "refresh_token" }),
+          })).json();
+          if (!t.access_token) { console.log("FALLO al entrar:", t.error, t.error_description || ""); process.exit(1); }
+          console.log("Permisos:", t.scope);
+          console.log("Caducidad del token de refresco (s):", t.refresh_token_expires_in ?? "no caduca");
+          const c = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+            { headers: { Authorization: "Bearer " + t.access_token } })).json();
+          if (!c.items?.length) { console.log("FALLO al leer el canal:", c.error?.message || "sin canal"); process.exit(1); }
+          console.log("Canal:", c.items[0].snippet.title, c.items[0].snippet.customUrl || "");
+          JS
+          node canal.mjs
