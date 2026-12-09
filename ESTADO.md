@@ -54,3 +54,9 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
   y la página de privacidad de la app de Google (en Curiosidades está en `paginas/`). Nunca claves en el chat.
 - **Decisiones por defecto (cambiables):** enchufe europeo tipo F (público en español), 75–95 s, `#shorts`, 5:30 Madrid.
 - Nombre del canal: **Visto Por Dentro** (@VistoPorDentroPOV, creado el 9/12; YouTube no dejó «Por Dentro»). Repo: prismeditsae-web/por-dentro. La carpeta `Desktop/POR DENTRO YT` es un intento previo abandonado: se puede borrar. `marca/` tiene banner y foto de perfil (el banner ya dice «Visto Por Dentro»).
+
+## En marcha (9/12)
+
+- Los 5 secretos puestos; `comprobar-youtube.yml` confirma el canal @vistopordentropov y que el token no caduca. App de Google en producción (páginas en `docs/`, GitHub Pages).
+- Reloj `Vídeo del día` ENCENDIDO. `Reseña del domingo` sigue apagado.
+- Vigilar: la prueba tardó 5 h 8 min (límite del trabajo: 350 min) y Google puede dejar en privado las subidas de apps sin auditar.
