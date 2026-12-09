@@ -1,6 +1,6 @@
 # El vídeo del día de Cómo se hace, en GitHub Actions (gratis en un repo público).
 #
-# Cada día a las 5:30 de Madrid: hace UN vídeo vertical de ~90 s con la skill, lo sube a YouTube ya
+# Cada día a las 13:15 de Madrid: hace UN vídeo vertical de ~90 s con la skill, lo sube a YouTube ya
 # programado (título, descripción, hashtags y portada) y se apaga.
 # Solo se sube si la generación terminó bien (eso lo decide dia.sh).
 #
@@ -13,10 +13,10 @@ name: Vídeo del día
 
 on:
   schedule:
-    # GitHub solo entiende la hora UTC. 5:30 en Madrid es 4:30 UTC en invierno y
-    # 3:30 UTC en verano: se ponen las dos y el primer paso deja pasar solo la buena.
-    - cron: "30 3 * * *"
-    - cron: "30 4 * * *"
+    # GitHub solo entiende la hora UTC. 13:15 en Madrid es 12:15 UTC en invierno y
+    # 11:15 UTC en verano: se ponen las dos y el primer paso deja pasar solo la buena.
+    - cron: "15 11 * * *"
+    - cron: "15 12 * * *"
   workflow_dispatch:
     inputs:
       idea:
@@ -44,8 +44,8 @@ jobs:
           RELOJ="${{ github.event.schedule }}"
           TOCA=no
           if [ "$EVENTO" != "schedule" ]; then TOCA=si
-          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "30 4 * * *" ]; then TOCA=si
-          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "30 3 * * *" ]; then TOCA=si
+          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "15 12 * * *" ]; then TOCA=si
+          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "15 11 * * *" ]; then TOCA=si
           fi
           echo "Madrid $OFF, reloj '$RELOJ', evento $EVENTO -> $TOCA"
           echo "toca=$TOCA" >> "$GITHUB_OUTPUT"

@@ -13,7 +13,7 @@ datos con ondas, subtítulos arriba con palabra clave de color.
 
 ## Cómo funciona (igual que Curiosidades Animadas)
 
-GitHub Actions (repo **público**, gratis), reloj diario a las 5:30 Madrid (`.github/workflows/video-del-dia.yml`):
+GitHub Actions (repo **público**, gratis), reloj diario a las 13:15 Madrid (`.github/workflows/video-del-dia.yml`):
 `dia.sh` → `generar.sh` (Claude Sonnet con el plan Pro monta el vídeo con la skill) → `subir.mjs` (YouTube, programado).
 PC apagado. Una familia de objetos por día (hogar · tecnologia · cocina).
 
@@ -52,7 +52,7 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 - **Pendiente de Rubén:** nombre del canal, cuenta de Google/YouTube nueva, repo público en GitHub, secretos
   (`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` con `autorizar.mjs`),
   y la página de privacidad de la app de Google (en Curiosidades está en `paginas/`). Nunca claves en el chat.
-- **Decisiones por defecto (cambiables):** enchufe europeo tipo F (público en español), 75–95 s, `#shorts`, 5:30 Madrid.
+- **Decisiones por defecto (cambiables):** enchufe europeo tipo F (público en español), 75–95 s, `#shorts`, 13:15 Madrid.
 - Nombre del canal: **Visto Por Dentro** (@VistoPorDentroPOV, creado el 9/12; YouTube no dejó «Por Dentro»). Repo: prismeditsae-web/por-dentro. La carpeta `Desktop/POR DENTRO YT` es un intento previo abandonado: se puede borrar. `marca/` tiene banner y foto de perfil (el banner ya dice «Visto Por Dentro»).
 
 ## En marcha (9/12)
