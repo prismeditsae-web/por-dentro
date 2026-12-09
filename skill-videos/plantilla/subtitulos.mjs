@@ -71,7 +71,7 @@ const lineas = grupos.map((g, i) => {
   // Sin comas en pantalla (25/11, lo pidió Rubén). En guion.txt se quedan: la voz las usa
   // para respirar, y arriba sirven para saber dónde cortar el subtítulo.
   const texto = g.map((x) => {
-    const t = esc(x.text.replace(/,/g, "")); const c = CLAVES[norm(x.text)];
+    const t = esc(x.text.replace(/,(?!d)|(?<!d),/g, "")); const c = CLAVES[norm(x.text)];
     return c ? t.replace(/^([¿¡"«(]*)(.*?)([.!?…:;»")]*)$/, `$1<em class="${c}">$2</em>$3`) : t;
   }).join(" ");
   return `      <div id="sub-${i + 1}" class="clip sub" data-start="${ini.toFixed(2)}" data-duration="${dur.toFixed(2)}" data-track-index="1"><span>${texto}</span></div>`;

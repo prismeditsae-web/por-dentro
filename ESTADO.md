@@ -1,4 +1,4 @@
-# Por Dentro: dónde va esto
+# Visto Por Dentro: dónde va esto
 
 > Si eres Claude y llegas aquí: lee este archivo entero. Última actualización: 3 de diciembre de 2026.
 > **Aquí solo se toca este canal.** Curiosidades Animadas (`Desktop/Videos Claude Code/skill-videos-github/`) y Círculo
@@ -53,4 +53,4 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
   (`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` con `autorizar.mjs`),
   y la página de privacidad de la app de Google (en Curiosidades está en `paginas/`). Nunca claves en el chat.
 - **Decisiones por defecto (cambiables):** enchufe europeo tipo F (público en español), 75–95 s, `#shorts`, 5:30 Madrid.
-- Nombre del canal elegido: **Por Dentro** (3/12). La carpeta `Desktop/POR DENTRO YT` es un intento previo abandonado: se puede borrar. `marca/` tiene banner y foto de perfil (el banner ya dice «Por Dentro»).
+- Nombre del canal: **Visto Por Dentro** (@VistoPorDentroPOV, creado el 9/12; YouTube no dejó «Por Dentro»). Repo: prismeditsae-web/por-dentro. La carpeta `Desktop/POR DENTRO YT` es un intento previo abandonado: se puede borrar. `marca/` tiene banner y foto de perfil (el banner ya dice «Visto Por Dentro»).

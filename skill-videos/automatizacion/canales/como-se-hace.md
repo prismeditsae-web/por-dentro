@@ -1,4 +1,4 @@
-# Canal «Por Dentro» — brief
+# Canal «Visto Por Dentro» — brief
 
 ## Qué es
 
