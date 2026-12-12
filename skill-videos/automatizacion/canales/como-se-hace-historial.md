@@ -2,3 +2,4 @@
 - 2026-12-09 — detector de humo — Lo que hay dentro de tu detector de humo (y cómo ve el humo)
 - 2026-12-10 — altavoz — Lo que hay dentro de tu altavoz (y por qué es un imán que baila)
 - 2026-12-11 — microondas — Lo que hay dentro de tu microondas (y cómo calienta sin fuego)
+- 2026-12-12 — cisterna — Lo que hay dentro de tu cisterna (y por qué nunca se desborda)
