@@ -63,16 +63,23 @@ palabra clave de color (`claves.json`). Encima del 3D: **etiquetas** con línea 
 - Estructura: gancho → el objeto por fuera → **abrirlo** → pieza a pieza (qué hace cada una, con un dato y una tarjeta) →
   comparación con algo cotidiano (microondas, móvil…) → remate que enlaza con el gancho (**final en bucle**, ≤ 0,3 s tras la voz).
 - Una cifra o una onda por tarjeta; lo que hay que leer, entero en pantalla también al final del plano.
+- **Planos abiertos:** en cada plano se ve **la pieza entera** que se nombra y algo de lo que la rodea; nada de recortes que
+  enseñan solo un trozo. Los primeros planos (macro) son pocos y breves, y siempre después de uno general de esa pieza.
+- **Todo apoyado:** vasos, platos, piezas… tocan la mesa o su soporte (sin flotar ni atravesar); comprueba la altura `y` de cada cosa.
+- **Humo, vapor, luz y ondas** con formas claras y reconocibles (volutas blandas, rayos, flechas), no bolas grises sueltas;
+  colores que se distingan del fondo.
+- **Fondo siempre crema cálido** (paredes, techo y mesas en tonos `#fff2dc`/madera clara, como `O.sala`). Nada de grises, malvas
+  ni marrones apagados: si hace falta una habitación, píntala en crema y con la luz `papel`.
 - **Revisa dos snapshots por plano** (inicio y antes del corte): piezas cortadas, atravesadas, flotando o tapadas por etiquetas.
 - Efectos de sonido con `sfx.json` + `node sfx.mjs` (whoosh en cortes, pop en etiquetas, tictac…), por debajo de la voz.
 
 ## Rapidez (no hay GPU)
 
-Usa `npx hyperframes snapshot` para comprobar, y un solo render bueno: `npx hyperframes render --fps 30 -o video.mp4`,
-con `npx hyperframes check` ya limpio.
+Usa `npx hyperframes snapshot` para comprobar y `npx hyperframes check` hasta que salga limpio. **No ejecutes `hyperframes render`.**
 
-El render tarda: lánzalo en segundo plano y espera a que acabe, para que no lo corte el límite de tiempo de la orden.
-No subas a 60 fps ni repitas el render por un retoque pequeño.
+**No renderices tú:** el render lo hace después el reloj (tarda ~50 min y tus órdenes se cortan a los pocos minutos). Tú dejas
+`index.html`, `escena.js`, `assets/`, `claves.json`, `resumen.json` y el historial, y paras con `check` limpio y los snapshots
+revisados. **No hay `video.mp4` ni `portada.jpg` al terminar tú: es lo correcto.**
 
 ## Qué tiene que quedar en la carpeta
 
@@ -83,8 +90,7 @@ No subas a 60 fps ni repitas el render por un retoque pequeño.
 | `claves.json` | `{ "palabra": "n"\|"a"\|"v"\|"r" }`: palabras de color en los subtítulos (sin tildes ni mayúsculas) |
 | `plan.md` | Tabla de planos con segundos, pieza, etiqueta/tarjeta y sonido |
 | `escena.js`, `index.html` | El vídeo |
-| `video.mp4` | 1080×1920, 30 fps, 75–95 s |
-| `portada.jpg` | Portada vertical (abajo) |
+| `resumen.json` → `portada` | Gancho, clave y segundo de la portada (abajo); `portada.jpg` la saca el reloj tras el render |
 | `resumen.json` | Lo que sube a YouTube (abajo). **Es JSON**, lo lee un script |
 
 Y lo último: **añade una línea al final de `{{HISTORIAL}}`**:
@@ -95,12 +101,10 @@ Y lo último: **añade una línea al final de `{{HISTORIAL}}`**:
 
 ## La portada
 
-```sh
-GANCHO="¿Cargador enchufado?" CLAVE="TE COBRA" SEGUNDO=24.0   bash ~/.claude/skills/skill-videos/automatizacion/portada.sh
-```
-
-Sale `portada.jpg` 1080×1920 con texto grande arriba (gancho blanco + clave amarilla). `SEGUNDO`: el fotograma más
-vistoso (la pieza más reconocible con su etiqueta, sin subtítulo encima). Ábrela y comprueba que se lee en pequeño.
+`portada.jpg` la saca el reloj tras el render con lo que pongas en `resumen.json` → `portada`: `gancho` (≤ 4 palabras, pregunta o dato),
+`clave` (1–3 palabras en amarillo) y `segundo`. **`segundo` = un fotograma donde se vea ENTERO el objeto o su pieza más
+reconocible, bien iluminado, sin etiquetas ni tarjetas encima y sin que sea el primero ni el último del vídeo** (no un techo vacío ni
+un primer plano que no se entienda). Comprueba ese segundo con un snapshot (`npx hyperframes snapshot --at <segundo>`).
 
 ## `resumen.json`
 

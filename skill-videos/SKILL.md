@@ -36,7 +36,8 @@ Lo que se repite en todos (esa es la receta):
 3. **Plan** (`plan.md`): tabla con segundo (de `transcript.json`), plano, pieza, etiqueta/tarjeta, sonido. Un plano cada 2–4 s.
 4. **Montaje** en `escena.js` (mira abajo) + `claves.json` + `node subtitulos.mjs` + `sfx.json`/`node sfx.mjs`.
 5. **Revisar:** `npx hyperframes check` limpio y `npx hyperframes snapshot` (2 por plano). Arregla antes de renderizar.
-6. **Render único:** `npx hyperframes render --fps 30 -o video.mp4`, portada (`portada.sh`), `resumen.json`, línea en el historial.
+6. **Cierre:** `resumen.json` (con `portada`: gancho, clave y segundo) y la línea en el historial. **No renderices:** en la nube lo hace el reloj
+   (`npx hyperframes render --fps 30 -o video.mp4` + `portada.sh`). En el PC, para ver el resultado: renderiza tú a mano.
 
 ## La estética (no se cambia)
 

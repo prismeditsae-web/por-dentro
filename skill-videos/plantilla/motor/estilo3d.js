@@ -1569,7 +1569,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
   const mkInfo = () => { const d = new THREE.DepthTexture(ancho, alto); d.type = THREE.FloatType; return new THREE.WebGLRenderTarget(ancho, alto, { type: THREE.UnsignedByteType, depthTexture: d }); };
   const rtInfo = mkInfo();
   const rtA = rt(), rtB = rt();
-  const TS = 2048;
+  const TS = 4096;
   const dS = new THREE.DepthTexture(TS, TS); dS.type = THREE.FloatType;
   const rtSombra = new THREE.WebGLRenderTarget(TS, TS, { depthTexture: dS });
   U.uSombra.value = dS; U.uSombraTexel.value = 1 / TS;

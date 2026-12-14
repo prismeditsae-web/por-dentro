@@ -6,8 +6,8 @@
 #
 # Necesita: Node 22+, Chrome, FFmpeg, el comando `claude` y CLAUDE_CODE_OAUTH_TOKEN
 # (el plan Pro, sacado con `claude setup-token`; va en los secretos del repo de GitHub).
-# Lo único que hace este script es preparar la carpeta y el encargo: el vídeo
-# lo monta Claude siguiendo la skill, paso por paso, como si se lo pidieras tú.
+# Este script prepara la carpeta y el encargo; Claude monta el vídeo siguiendo la skill
+# (sin renderizar) y después el script renderiza y saca la portada.
 set -euo pipefail
 export LC_ALL=C
 
@@ -155,8 +155,31 @@ SALIO=${PIPESTATUS[0]}
 set -e
 [ "$SALIO" -eq 0 ] || morir "Claude ha terminado mal (código $SALIO). Mira $PROYECTO/claude.log."
 
-# --- 4. ¿Ha salido un vídeo que valga? ---------------------------------------
-[ -f "$PROYECTO/video.mp4" ] || morir "No hay video.mp4 en $PROYECTO. Mira claude.log."
+# --- 4. Render y portada, fuera de Claude -----------------------------------
+# Claude no puede renderizar: sus órdenes se cortan a los pocos minutos y el render
+# tarda ~50 min (el 13/12 se perdió un vídeo por eso). Lo hace este script, sin límite.
+for F in index.html escena.js assets/voz.wav assets/transcript.json resumen.json; do
+  [ -f "$PROYECTO/$F" ] || morir "Falta $F: Claude no dejó el vídeo montado. Mira claude.log."
+done
+if [ ! -f "$PROYECTO/video.mp4" ]; then
+  aviso "Render (30 fps). Tarda unos 50 min."
+  (cd "$PROYECTO" && npx --yes hyperframes render --fps 30 -o video.mp4) || morir "El render ha fallado."
+fi
+[ -f "$PROYECTO/video.mp4" ] || morir "No hay video.mp4 en $PROYECTO tras el render."
+
+if [ ! -f "$PROYECTO/portada.jpg" ]; then
+  aviso "Portada"
+  DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$PROYECTO/video.mp4")
+  eval "$(cd "$PROYECTO" && DUR="$DUR" node -e '
+    const r = JSON.parse(require("fs").readFileSync("resumen.json", "utf8")).portada || {};
+    const d = Number(process.env.DUR);
+    let s = Number(r.segundo);
+    if (!(s >= 1 && s <= d - 1)) s = d * 0.35;           // fuera de rango: un punto del primer tercio
+    const q = (t) => "\x27" + String(t ?? "").replace(/\x27/g, "\x27\\\x27\x27") + "\x27";
+    console.log(`export GANCHO=${q(r.gancho)} CLAVE=${q(r.clave)} SEGUNDO=${s.toFixed(2)}`);
+  ')"
+  (cd "$PROYECTO" && bash "$AQUI/portada.sh") || morir "La portada ha fallado."
+fi
 
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$PROYECTO/video.mp4")
 W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$PROYECTO/video.mp4")

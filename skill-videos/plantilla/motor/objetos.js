@@ -44,7 +44,7 @@ export function crearObjetos(mundo) {
   const cajaR = (w, h, d, color, pos, r = 0.05, rot) => mesh(rrGeo(w, h, d, r), color, pos, rot);
   const caja = (w, h, d, color, pos, rot) => mesh(new THREE.BoxGeometry(w, h, d), color, pos, rot);
   // cilindro con el eje en z (sale de la placa)
-  const cilZ = (r, largo, color, pos, seg = 28) => mesh(new THREE.CylinderGeometry(r, r, largo, seg), color, pos, [Math.PI / 2, 0, 0]);
+  const cilZ = (r, largo, color, pos, seg = 64) => mesh(new THREE.CylinderGeometry(r, r, largo, seg), color, pos, [Math.PI / 2, 0, 0]);
   const grupo = (...hijos) => { const g = new THREE.Group(); hijos.forEach((h) => h && g.add(h)); return g; };
   const poner = (g, op = {}) => {
     if (op.pos) g.position.set(...op.pos);
@@ -70,12 +70,12 @@ export function crearObjetos(mundo) {
   O.caja = (op = {}) => { const [w, h, d] = op.tam ?? [1, 1, 1]; return ponerG(grupo(op.radio ? cajaR(w, h, d, op.color ?? COLOR.gris, [0, 0, 0], op.radio) : caja(w, h, d, op.color ?? COLOR.gris, [0, 0, 0])), op); };
   /** Cilindro: { radio, alto, pos (centro), color, eje: "y" (por defecto) | "x" | "z", seg } */
   O.cilindro = (op = {}) => {
-    const m = mesh(new THREE.CylinderGeometry(op.radio ?? 0.3, op.radio2 ?? op.radio ?? 0.3, op.alto ?? 1, op.seg ?? 28), op.color ?? COLOR.gris);
+    const m = mesh(new THREE.CylinderGeometry(op.radio ?? 0.3, op.radio2 ?? op.radio ?? 0.3, op.alto ?? 1, op.seg ?? 64), op.color ?? COLOR.gris);
     if (op.eje === "x") m.rotation.z = Math.PI / 2; else if (op.eje === "z") m.rotation.x = Math.PI / 2;
     return ponerG(grupo(m), op);
   };
   /** Esfera: { radio, pos, color } */
-  O.esfera = (op = {}) => ponerG(grupo(mesh(new THREE.SphereGeometry(op.radio ?? 0.3, 28, 18), op.color ?? COLOR.gris)), op);
+  O.esfera = (op = {}) => ponerG(grupo(mesh(new THREE.SphereGeometry(op.radio ?? 0.3, 64, 40), op.color ?? COLOR.gris)), op);
   /** Rueda de goma con llanta: { radio, ancho, pos, color } (eje en z; gira con rotation.z). */
   O.rueda = (op = {}) => { const r = op.radio ?? 0.4, a = op.ancho ?? 0.25; return ponerG(grupo(cilZ(r, a, COLOR.negro, [0, 0, 0], 32), cilZ(r * 0.6, a + 0.02, op.color ?? COLOR.plata, [0, 0, 0], 24), cilZ(r * 0.2, a + 0.04, COLOR.grisOsc, [0, 0, 0], 12)), op); };
   /** Engranaje plano (eje en z): { radio, dientes, grosor, pos, color } — se anima con g.rotation.z en mundo.animar. */
@@ -93,7 +93,7 @@ export function crearObjetos(mundo) {
   O.flecha = (op = {}) => {
     const a = new THREE.Vector3(...(op.desde ?? [0, 0, 0])), b = new THREE.Vector3(...(op.hasta ?? [0, 1, 0]));
     const L = a.distanceTo(b), gr = op.grosor ?? 0.06, c = op.color ?? COLOR.rojo;
-    const cuerpo = mesh(new THREE.CylinderGeometry(gr, gr, L - gr * 4, 12), c, [0, (L - gr * 4) / 2, 0]);
+    const cuerpo = mesh(new THREE.CylinderGeometry(gr, gr, L - gr * 4, 32), c, [0, (L - gr * 4) / 2, 0]);
     const punta = mesh(new THREE.ConeGeometry(gr * 2.4, gr * 4, 14), c, [0, L - gr * 2, 0]);
     const g = grupo(cuerpo, punta);
     g.position.copy(a); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
@@ -182,20 +182,20 @@ export function crearObjetos(mundo) {
   /** Condensador electrolítico: lata azul con franja clara, tapa plateada con «+» y dos patas. */
   O.condensador = (op = {}) => {
     const r = op.radio ?? 0.19, h = op.alto ?? 0.46;
-    const franja = mesh(new THREE.CylinderGeometry(r + 0.004, r + 0.004, h * 0.55, 28, 1, true, -0.5, 1.1), COLOR.azulCl, [0, 0, h * 0.42], [Math.PI / 2, 0, 0], { doble: true });
+    const franja = mesh(new THREE.CylinderGeometry(r + 0.004, r + 0.004, h * 0.55, 64, 1, true, -0.5, 1.1), COLOR.azulCl, [0, 0, h * 0.42], [Math.PI / 2, 0, 0], { doble: true });
     return poner(grupo(
       cilZ(r, h, COLOR.azul, [0, 0, h / 2]), franja,
       cilZ(r * 0.94, 0.03, COLOR.plata, [0, 0, h + 0.005]),
       caja(r * 0.9, 0.035, 0.012, COLOR.grisOsc, [0, 0, h + 0.03]),
       caja(0.035, r * 0.9, 0.012, COLOR.grisOsc, [0, 0, h + 0.03]),
-      mesh(new THREE.TorusGeometry(r * 0.78, 0.012, 6, 28), COLOR.grisOsc, [0, 0, h + 0.022]),
+      mesh(new THREE.TorusGeometry(r * 0.78, 0.012, 8, 64), COLOR.grisOsc, [0, 0, h + 0.022]),
       cilZ(0.018, 0.1, COLOR.plata, [-r * 0.45, 0, -0.04], 8),
       cilZ(0.018, 0.1, COLOR.plata, [r * 0.45, 0, -0.04], 8)), op);
   };
 
   const diodo = () => grupo(
-    mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 14), COLOR.negro, [0, 0, 0.07], [0, 0, Math.PI / 2]),
-    mesh(new THREE.CylinderGeometry(0.063, 0.063, 0.035, 14), COLOR.plata, [0.075, 0, 0.07], [0, 0, Math.PI / 2]),
+    mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 32), COLOR.negro, [0, 0, 0.07], [0, 0, Math.PI / 2]),
+    mesh(new THREE.CylinderGeometry(0.063, 0.063, 0.035, 32), COLOR.plata, [0.075, 0, 0.07], [0, 0, Math.PI / 2]),
     caja(0.12, 0.014, 0.014, COLOR.plata, [-0.15, 0, 0.07]), caja(0.12, 0.014, 0.014, COLOR.plata, [0.15, 0, 0.07]));
   /** Puente rectificador: cuatro diodos en rombo (pasa la corriente alterna a continua). */
   O.puenteDiodos = (op = {}) => {
@@ -243,8 +243,8 @@ export function crearObjetos(mundo) {
 
   /** Resistencia: cuerpo beige con cuatro bandas. */
   O.resistencia = (op = {}) => poner(grupo(
-    mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.22, 12), "#dcc89a", [0, 0, 0.06], [0, 0, Math.PI / 2]),
-    ...["#8a4b2a", "#2b2d36", "#d9503f", "#e8b64c"].map((col, i) => mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.022, 12), col, [-0.075 + i * 0.05, 0, 0.06], [0, 0, Math.PI / 2])),
+    mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.22, 32), "#dcc89a", [0, 0, 0.06], [0, 0, Math.PI / 2]),
+    ...["#8a4b2a", "#2b2d36", "#d9503f", "#e8b64c"].map((col, i) => mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.022, 32), col, [-0.075 + i * 0.05, 0, 0.06], [0, 0, Math.PI / 2])),
     caja(0.1, 0.012, 0.012, COLOR.plata, [-0.16, 0, 0.06]), caja(0.1, 0.012, 0.012, COLOR.plata, [0.16, 0, 0.06])), op);
 
   /** Optoacoplador: cajita blanca de 4 patas (pasa la señal con luz para aislar los dos lados). */
@@ -296,17 +296,17 @@ const ESTILO_CAPA = `
 #capa { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 15; pointer-events: none; font-family: "Inter", "Montserrat", "Liberation Sans", sans-serif; }
 #capa svg.lineas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
 #capa .etq { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px; border-radius: 16px;
-  background: rgba(24,28,42,.93); color: #fff; font-weight: 700; font-size: 31px; line-height: 1; white-space: nowrap; box-shadow: 0 6px 0 rgba(36,23,38,.18); }
-#capa .etq i { width: 14px; height: 14px; border-radius: 50%; background: var(--c, #f0a030); flex: none; }
+  background: rgba(24,28,42,.93); color: #fff; font-weight: 700; font-size: 38px; line-height: 1; white-space: nowrap; box-shadow: 0 6px 0 rgba(36,23,38,.18); }
+#capa .etq i { width: 16px; height: 16px; border-radius: 50%; background: var(--c, #f0a030); flex: none; }
 #capa .tar { position: absolute; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 22px 28px; border-radius: 26px;
   background: rgba(24,28,42,.94); color: #fff; box-shadow: 0 10px 0 rgba(36,23,38,.2); }
 #capa .tar .txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-#capa .tar .eti { font-size: 28px; font-weight: 600; color: #aab0c4; line-height: 1.1; }
-#capa .tar .val { font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -1px; white-space: nowrap; color: var(--c, #fff); }
+#capa .tar .eti { font-size: 32px; font-weight: 600; color: #aab0c4; line-height: 1.1; }
+#capa .tar .val { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -1px; white-space: nowrap; color: var(--c, #fff); }
 #capa .tar svg.onda { flex: none; width: 260px; height: 110px; overflow: visible; }
 #capa .tar .ico { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; background: var(--ic, #f0a030); color: #fff; flex: none; }
 #capa .tar.lista { flex-direction: column; align-items: stretch; gap: 14px; }
-#capa .tar.lista .fila { display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 700; }
+#capa .tar.lista .fila { display: flex; align-items: center; gap: 16px; font-size: 42px; font-weight: 700; }
 #capa .tar.lista .fila b { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--c); flex: none; }
 #capa .tar .barra { height: 16px; border-radius: 8px; background: #2d3350; overflow: hidden; margin-top: 8px; }
 #capa .tar .barra div { height: 100%; border-radius: 8px; background: var(--c); }
@@ -318,7 +318,7 @@ const ESTILO_CAPA2 = `#capa .tar .med { flex: none; width: 200px; height: 130px;
                     linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
 #capa .plano svg { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1100px; overflow: visible; }
-#capa .plano text { stroke: none; font-family: "Liberation Mono", "Courier New", monospace; fill: #dfe9ff; font-size: 26px; letter-spacing: 1px; }
+#capa .plano text { stroke: none; font-family: "Liberation Mono", "Courier New", monospace; fill: #eef3ff; font-size: 32px; letter-spacing: 1px; }
 #capa .plano .tit { position: absolute; left: 0; width: 1080px; top: 160px; text-align: center; font: 800 64px/1.1 "Montserrat", sans-serif; color: #fff; }
 `;
 
@@ -388,7 +388,7 @@ export function crearCapa(mundo) {
     },
     barras(op) {
       const el = document.createElement("div"); el.className = "tar lista"; el.style.width = (op.ancho ?? 760) + "px";
-      el.innerHTML = op.filas.map((f) => `<div><div style="display:flex;justify-content:space-between;font-size:30px;font-weight:700"><span>${f.texto}</span><span style="color:${f.color ?? COLOR.naranja}">${f.etiqueta ?? ""}</span></div><div class="barra"><div style="--c:${f.color ?? COLOR.naranja};width:0%"></div></div></div>`).join("");
+      el.innerHTML = op.filas.map((f) => `<div><div style="display:flex;justify-content:space-between;font-size:36px;font-weight:700"><span>${f.texto}</span><span style="color:${f.color ?? COLOR.naranja}">${f.etiqueta ?? ""}</span></div><div class="barra"><div style="--c:${f.color ?? COLOR.naranja};width:0%"></div></div></div>`).join("");
       capa.appendChild(el); tars.push({ ...op, el, barras: [...el.querySelectorAll(".barra > div")] }); return api;
     },
     /** Medidor de aguja (presión, velocidad…): valor de 0 a 1; sube desde 0 al entrar. { t, dur, x, y, ancho, etiqueta, valor, texto, color } */
