@@ -65,6 +65,13 @@ palabra clave de color (`claves.json`). Encima del 3D: **etiquetas** con línea 
 - Una cifra o una onda por tarjeta; lo que hay que leer, entero en pantalla también al final del plano.
 - **Planos abiertos:** en cada plano se ve **la pieza entera** que se nombra y algo de lo que la rodea; nada de recortes que
   enseñan solo un trozo. Los primeros planos (macro) son pocos y breves, y siempre después de uno general de esa pieza.
+- **Que se mueva todo** (el vídeo no puede verse «seco»). Importa `crearAnim` de `./motor/animacion.js` (mira `SKILL.md`) y usa **al menos 14
+  animaciones por vídeo**: `A.entrar` cada vez que aparece una pieza nueva, `A.flotar` en el objeto protagonista, `A.fluir` para
+  la corriente/agua/aire que recorre un cable o tubo, `A.onda` para sonido, calor o señal, `A.humo` para humo y vapor,
+  `A.separar` para abrir o despiezar, `A.pulso` cuando una pieza «trabaja», `A.chispas` en un golpe o contacto. Las piezas que
+  funcionan se mueven mientras se explican (giran, suben, bajan, vibran), no se quedan quietas.
+- **Cámara viva:** TODOS los planos llevan `empuje` y/o `giro` (acercarse o inclinarse despacio), y de vez en cuando uno
+  recorre la pieza de lado en vez de mirarla de frente. Nunca el mismo encuadre dos veces seguidas.
 - **Todo apoyado:** vasos, platos, piezas… tocan la mesa o su soporte (sin flotar ni atravesar); comprueba la altura `y` de cada cosa.
 - **Humo, vapor, luz y ondas** con formas claras y reconocibles (volutas blandas, rayos, flechas), no bolas grises sueltas;
   colores que se distingan del fondo.

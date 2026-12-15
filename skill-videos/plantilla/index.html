@@ -17,6 +17,15 @@
       .papel { position: absolute; inset: 0; z-index: 10; pointer-events: none; mix-blend-mode: multiply; opacity: .32;
                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.26  0 0 0 0.55 -0.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
                background-size: 540px 540px; }
+      /* LUZ Y AMBIENTE (16/12, «se ve seco»): un brillo cálido que entra por arriba a la izquierda, sombra fría abajo a la derecha
+         y motas de polvo que flotan. Va por encima del 3D y por debajo de lo que se lee. */
+      .luz { position: absolute; inset: -6%; z-index: 11; pointer-events: none; mix-blend-mode: soft-light; opacity: .85;
+             background: radial-gradient(ellipse 70% 45% at 18% 10%, rgba(255,226,160,.95), rgba(255,226,160,0) 70%),
+                         radial-gradient(ellipse 80% 55% at 92% 98%, rgba(70,60,140,.75), rgba(70,60,140,0) 72%); }
+      .rayos { position: absolute; inset: 0; z-index: 11; pointer-events: none; mix-blend-mode: screen; opacity: .16;
+               background: linear-gradient(115deg, rgba(255,240,200,0) 20%, rgba(255,240,200,.9) 34%, rgba(255,240,200,0) 48%, rgba(255,240,200,.7) 60%, rgba(255,240,200,0) 72%); }
+      .mota { position: absolute; z-index: 12; pointer-events: none; border-radius: 50%; background: rgba(255,250,235,.95);
+              box-shadow: 0 0 10px rgba(255,236,190,.9); }
       .papel::after { content: ""; position: absolute; inset: 0; opacity: .4; background-size: 1080px 1080px;
                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1080'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0.5 -0.18'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"); }
 
@@ -42,6 +51,8 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
       <canvas id="mundo" width="1080" height="1920"></canvas>
       <div class="papel"></div>
+      <div class="luz"></div>
+      <div class="rayos"></div>
 
       <!-- VOZ: descomenta y pon su duración en segundos (la del root es esta + 1)
       <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="7" data-track-index="3" data-volume="1"></audio>
@@ -94,6 +105,17 @@
           tl.fromTo(inner, { scale: 0, opacity: 0, rotation: giro * 3 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.28, ease: "back.out(3)" }, s);
           tl.to(inner, { scale: 0, opacity: 0, duration: 0.15, ease: "power2.in" }, s + d - 0.16);
         });
+
+        // Ambiente: el brillo y los rayos de luz se mueven despacio todo el vídeo; las motas de polvo flotan (posiciones fijas, sin azar).
+        tl.fromTo(".luz", { x: -30, y: -20 }, { x: 30, y: 24, duration: duracion, ease: "sine.inOut" }, 0);
+        tl.fromTo(".rayos", { x: -90, opacity: 0.10 }, { x: 110, opacity: 0.2, duration: duracion, ease: "sine.inOut" }, 0);
+        for (let i = 0; i < 16; i++) {
+          const m = document.createElement("div");
+          const x = (i * 337) % 1000 + 40, y = (i * 571) % 1500 + 200, r = 3 + (i % 4) * 1.6;
+          m.className = "mota"; m.style.cssText = `left:${x}px;top:${y}px;width:${r}px;height:${r}px;opacity:${0.35 + (i % 3) * 0.2}`;
+          root.appendChild(m);
+          tl.fromTo(m, { y: 0, x: 0 }, { y: -140 - (i % 5) * 40, x: ((i % 2) ? 1 : -1) * (30 + (i % 4) * 14), duration: duracion, ease: "sine.inOut" }, 0);
+        }
 
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;

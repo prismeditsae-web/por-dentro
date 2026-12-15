@@ -70,6 +70,14 @@ están** (bombilla, motor, resistencia calefactora, bobina de inducción…), **
 mismo patrón** (funciones pequeñas con cajas, cilindros, `rrGeo` y `cilZ`), fieles a la pieza real y con colores de `COLOR`.
 Varios lugares en el mismo vídeo: centros separados 20 m en x, y `corte: true` en el primer plano de cada uno.
 
+## Animación (`import { crearAnim } from "./motor/animacion.js"; const A = crearAnim(mundo);`)
+
+Todo sobre objetos ya creados, determinista (función de t): `A.entrar(obj,{t,dur,desde})` aparece con rebote · `A.flotar(obj,{amp,vel})`
+sube y baja siempre · `A.separar(obj,{t,dur,dx,dy,dz,vuelveEn})` vista despiezada · `A.pulso(obj,{t,dur,veces})` late · `A.girar(obj,{eje,vel})` ·
+`A.fluir({puntos,t,dur,n,color})` bolitas por un cable o tubo · `A.humo({pos,t,dur,alto})` · `A.onda({pos,t,dur,rmax,color})` anillos que
+se expanden · `A.chispas({pos,t,dur})`. Mínimo 14 por vídeo. La luz `papel` ya es cálida con sombras frías, y `index.html` lleva un brillo,
+rayos de luz y polvo flotando: no los quites.
+
 ## La capa 2D (`const capa = crearCapa(mundo)`)
 
 ```js

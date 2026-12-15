@@ -72,10 +72,10 @@ export const LUCES = {
   },
   // PAPEL (canal «cómo se hace»): fondo crema como una hoja, luz suave, sombras lilas claras, sin niebla.
   papel: {
-    lit: [1.08, 1.04, 0.97], shade: [0.76, 0.74, 0.92],
+    lit: [1.2, 1.07, 0.9], shade: [0.62, 0.6, 0.86],
     cieloArriba: "#efe3d0", cieloHorizonte: "#efe3d0",
-    nieblaCerca: 900, nieblaLejos: 3000, sol: { az: 128, el: 52 },
-    saturacion: 1.04, ventanas: 0, farolas: 0,
+    nieblaCerca: 900, nieblaLejos: 3000, sol: { az: 118, el: 40 },
+    saturacion: 1.1, ventanas: 0, farolas: 0,
   },
   // plano técnico (azul de cianotipo) para cortes tipo «lado de la pared / lado seguro»
   plano: {

@@ -6,29 +6,37 @@
 
 import { crearMundo, THREE } from "./motor/estilo3d.js";
 import { crearObjetos, crearCapa, COLOR } from "./motor/objetos.js";
+import { crearAnim } from "./motor/animacion.js";
 
 export async function crearEscena(canvas) {
   const mundo = crearMundo(canvas);
   const O = crearObjetos(mundo);
   const capa = crearCapa(mundo);
+  const A = crearAnim(mundo);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   // ── Lugar 1: la pared con el enchufe, el cargador, el cable y el móvil sobre la mesa ──
   O.sala({ ancho: 140 });
   O.enchufe({ pos: [0, 2.2, 0] });
-  O.cargador({ pos: [0, 1.92, 0.14] });
+  const carg = O.cargador({ pos: [0, 1.92, 0.14] });
+  A.flotar(carg, { amp: 0.012, vel: 1.6 });
   O.cable({ puntos: [[0, 1.42, 0.41], [0, 1.0, 0.5], [0.15, 0.4, 1.0], [0.7, 0.04, 2.1], [1.0, 0.04, 3.1]] });
   O.movil({ pos: [1.25, 0.05, 3.7], giro: 0 });
+  // la corriente viaja por el cable hasta el móvil
+  A.fluir({ puntos: [[0, 1.42, 0.45], [0, 1.0, 0.55], [0.15, 0.4, 1.05], [0.7, 0.1, 2.1], [1.0, 0.1, 3.1]], t: 1.0, dur: 4.0, n: 7, color: COLOR.naranja, vel: 0.5 });
 
   // ── Lugar 2 (a 20 m en x): la placa del cargador por dentro, con sus componentes ──
   const X = 20, Y = 2.4, S = 0.06; // centro de la placa y cara de la placa
   O.placa({ pos: [X, Y, 0.0], ancho: 1.3, alto: 1.7 });
   O.condensador({ pos: [X + 0.32, Y + 0.5, S] });
   O.puenteDiodos({ pos: [X - 0.3, Y + 0.5, S] });
-  O.transformador({ pos: [X + 0.3, Y - 0.1, S] });
+  const trafo = O.transformador({ pos: [X + 0.3, Y - 0.1, S] });
+  A.pulso(trafo, { t: 7.4, dur: 1.4, veces: 4, k: 0.06 });
+  A.onda({ pos: [X + 0.3, Y - 0.1, S + 0.25], t: 7.4, dur: 1.6, rmax: 0.55, color: COLOR.amarillo, n: 2 });
   O.transistor({ pos: [X - 0.38, Y - 0.05, S] });
   O.disipador({ pos: [X - 0.38, Y - 0.62, S], escala: 0.8 });
-  O.chip({ pos: [X + 0.35, Y - 0.62, S] });
+  const chip = O.chip({ pos: [X + 0.35, Y - 0.62, S] });
+  A.entrar(chip, { t: 5.5, dur: 0.5, desde: [0, 0.6, 0.3] });
   O.optoacoplador({ pos: [X + 0.02, Y - 0.3, S] });
   O.usb({ pos: [X, Y - 0.82, S], girar: [0, 0, 0] });
 
