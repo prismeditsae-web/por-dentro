@@ -4,3 +4,4 @@
 - 2026-12-11 — microondas — Lo que hay dentro de tu microondas (y cómo calienta sin fuego)
 - 2026-12-12 — cisterna — Lo que hay dentro de tu cisterna (y por qué nunca se desborda)
 - 2026-12-14 — olla a presión — Lo que hay dentro de tu olla a presión (y por qué silba)
+- 2026-12-15 — cerradura — Lo que hay dentro de tu cerradura (y cómo reconoce tu llave)
