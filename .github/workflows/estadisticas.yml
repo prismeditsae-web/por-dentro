@@ -1,0 +1,43 @@
+name: Estadísticas del canal
+
+# A mano: lee (solo lee) las visitas de cada vídeo y cuánto se ve de cada uno. No sube ni cambia nada.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  numeros:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          cat > est.mjs <<'JS'
+          const v = (n) => (process.env[n] || "").trim();
+          const t = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST",
+            body: new URLSearchParams({ client_id: v("YT_CLIENT_ID"), client_secret: v("YT_CLIENT_SECRET"), refresh_token: v("YT_REFRESH_TOKEN"), grant_type: "refresh_token" }) })).json();
+          if (!t.access_token) { console.log("FALLO al entrar:", t.error); process.exit(1); }
+          const H = { Authorization: "Bearer " + t.access_token };
+          const get = async (u) => (await fetch(u, { headers: H })).json();
+          const c = await get("https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&mine=true");
+          const st = c.items[0].statistics;
+          console.log(`CANAL: ${st.subscriberCount} suscriptores · ${st.viewCount} visitas · ${st.videoCount} vídeos`);
+          const up = c.items[0].contentDetails.relatedPlaylists.uploads;
+          const l = await get(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${up}`);
+          const ids = l.items.map((i) => i.contentDetails.videoId).join(",");
+          const vs = await get(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,status&id=${ids}`);
+          const an = await get(`https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE&startDate=2026-12-01&endDate=${new Date().toISOString().slice(0, 10)}&metrics=views,averageViewDuration,averageViewPercentage,subscribersGained&dimensions=video&sort=-views&maxResults=50`);
+          const por = Object.fromEntries((an.rows || []).map((r) => [r[0], r]));
+          if (an.error) console.log("Analytics:", an.error.message);
+          console.log("\nvisitas | likes | comen. | media vista (s) | % visto | subs | publicado | privacidad | título");
+          for (const x of vs.items.sort((a, b) => a.snippet.publishedAt.localeCompare(b.snippet.publishedAt))) {
+            const r = por[x.id] || [];
+            console.log([x.statistics.viewCount, x.statistics.likeCount ?? 0, x.statistics.commentCount ?? 0,
+              r[2] != null ? Math.round(r[2]) : "-", r[3] != null ? Math.round(r[3]) + "%" : "-", r[4] ?? "-",
+              x.snippet.publishedAt.slice(0, 16), x.status.privacyStatus, x.snippet.title].join(" | "));
+          }
+          JS
+          node est.mjs
