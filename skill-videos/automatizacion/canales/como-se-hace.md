@@ -15,9 +15,23 @@ ni su guion**, solo el formato.
 - `ciudad` (cuando toque salir a la calle): túnel de lavado, camión de la basura, semáforo, cajero.
 - `cocina`: microondas, tostadora, nevera, batidora, cafetera, olla a presión, horno, campana.
 
+## El gancho (lo que más decide si el vídeo se ve; datos del canal, 17/12)
+
+Visitas de los 8 primeros vídeos: cisterna 1.281 · ratón 1.211 · microondas 705 · olla 598 · detector 6 · altavoz 25 · cerradura 36.
+Los que funcionan **nombran el objeto de la vida diaria en las 3 primeras palabras y prometen algo que parece imposible**:
+«¿Cómo calienta **sin fuego**?», «¿Por qué tu cisterna **nunca se desborda**?», «¿Tu ratón hace fotos? … a la mesa», «¿Agua a **120 grados**?».
+Los que no, son vagos o no dicen el objeto hasta la segunda frase: «¿Quién vigila mientras duermes?» (detector), «¿Un altavoz es un imán? Casi.»,
+«¿Cómo sabe tu cerradura quién eres?».
+
+**Reglas:** 1) el objeto, en las 3 primeras palabras. 2) Una paradoja concreta, con el resultado dentro: «sin motor», «sin fuego», «a la mesa»,
+«nunca». 3) Nada de preguntas vagas ni de identidad («¿quién…?»). 4) Antes de escribir el guion, escribe 3 ganchos posibles y elige el más
+imposible-pero-cierto. 5) **La `clave` de la portada es esa paradoja** («NO SE DESBORDA», «A LA MESA», «SIN FUEGO»), no una etiqueta («TU TECHO», «5 PINES»).
+6) Elige objetos que la gente usa a diario y de los que se ha preguntado algo, no sistemas abstractos. 7) Cierra con «sigue el canal para ver el próximo
+objeto por dentro» (una frase corta antes del remate), porque casi nadie se suscribe.
+
 ## Qué hace buen un vídeo
 
-- **Gancho en ≤ 6 palabras** (pregunta o dato raro: «¿Te sube la factura?»).
+- **Gancho en ≤ 6 palabras** (según las reglas de arriba).
 - El objeto **tal como es**, pieza a pieza, con el **nombre real** de cada pieza y **una cifra comprobable** por pieza.
 - **Un porqué que sorprenda** (por qué el cargador enchufado casi no gasta, por qué el microondas no calienta el plato…).
 - **Comparación con algo cotidiano** al final (energía de un año de cargador = menos de una hora de microondas).

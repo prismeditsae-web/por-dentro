@@ -59,7 +59,9 @@ palabra clave de color (`claves.json`). Encima del 3D: **etiquetas** con línea 
 ## Montaje
 
 - **Un plano nuevo cada 2–4 s** (el de referencia: ~28 planos en 94 s), ninguno quieto: acercar, orbitar, entrar en la pieza.
-- **Fotograma 0 ya engancha**: pregunta o dato raro en ≤ 6 palabras, objeto ya en cuadro y moviéndose.
+- **Fotograma 0 ya engancha**: el objeto ya en cuadro y moviéndose, y el gancho en ≤ 6 palabras **con el objeto nombrado en las 3 primeras y
+  una paradoja concreta** (mira «El gancho» del brief: es lo que decide las visitas). Escribe 3 ganchos y elige el mejor. La `clave` de la portada
+  repite esa paradoja.
 - Estructura: gancho → el objeto por fuera → **abrirlo** → pieza a pieza (qué hace cada una, con un dato y una tarjeta) →
   comparación con algo cotidiano (microondas, móvil…) → remate que enlaza con el gancho (**final en bucle**, ≤ 0,3 s tras la voz).
 - Una cifra o una onda por tarjeta; lo que hay que leer, entero en pantalla también al final del plano.
