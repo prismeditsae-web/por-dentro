@@ -353,6 +353,24 @@ function ondaPath(tipo, fase, w = 330, h = 110) {
  *   capa.lista({ t, dur, x, y, ancho, filas: [{ texto, ok }] })
  *   capa.barras({ t, dur, x, y, ancho, filas: [{ texto, valor 0–1, etiqueta, color }] })
  */
+/** «≈ 325 V», «59.084 veces/s», «7,4 kWh»: devuelve f(0..1) que escribe el número subiendo desde 0. null si no hay número claro (o es un año). */
+function cuentaHacia(txt) {
+  const m = txt.match(/\d[\d.,]*/);
+  if (!m) return null;
+  const crudo = m[0].replace(/[.,]+$/, "");
+  const dec = /,\d+$/.test(crudo) ? crudo.split(",")[1].length : 0;
+  const miles = /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(crudo);
+  const n = Number(crudo.replace(/\./g, "").replace(",", "."));
+  if (!Number.isFinite(n) || (n >= 1000 && n <= 2100 && !miles && !dec)) return null;
+  const ini = m.index, fin = ini + m[0].length;
+  return (u) => {
+    const x = n * Math.min(1, Math.max(0, u));
+    let s = dec ? x.toFixed(dec).replace(".", ",") : String(Math.round(x));
+    if (miles) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return txt.slice(0, ini) + s + txt.slice(fin);
+  };
+}
+
 export function crearCapa(mundo) {
   const root = document.getElementById("root");
   const st = document.createElement("style"); st.textContent = ESTILO_CAPA + ESTILO_CAPA2; document.head.appendChild(st);
@@ -379,7 +397,7 @@ export function crearCapa(mundo) {
       el.style.width = (op.ancho ?? 720) + "px"; if (op.colorIcono) el.style.setProperty("--ic", op.colorIcono);
       el.innerHTML = `${op.icono ? `<div class="ico">${op.icono}</div>` : ""}<div class="txt"><div class="eti">${op.etiqueta ?? ""}</div><div class="val">${op.valor ?? ""}</div></div>` +
         (op.onda ? `<svg class="onda" viewBox="0 0 330 110"><path fill="none" stroke="${op.colorOnda ?? COLOR.naranja}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>` : "");
-      capa.appendChild(el); tars.push({ ...op, el, path: el.querySelector("path") }); return api;
+      capa.appendChild(el); tars.push({ ...op, el, path: el.querySelector("path"), valEl: el.querySelector(".val"), cuenta: cuentaHacia(String(op.valor ?? "")) }); return api;
     },
     lista(op) {
       const el = document.createElement("div"); el.className = "tar lista"; el.style.width = (op.ancho ?? 640) + "px";
@@ -416,6 +434,7 @@ export function crearCapa(mundo) {
         k.el.style.transform = `scale(${0.85 + 0.15 * e})`;
         if (k.med) { const v = (k.valor ?? 0.5) * sm((t - k.t - 0.2) / 0.8); k.med.arco.setAttribute("stroke-dasharray", `${v * 100} 100`); k.med.aguja.setAttribute("transform", `rotate(${-90 + v * 180} 100 115)`); }
         if (k.path) k.path.setAttribute("d", ondaPath(k.onda, (t - k.t) * (k.velocidad ?? 0.5)));
+        if (k.cuenta) k.valEl.textContent = k.cuenta(sm((t - k.t - 0.1) / 0.9));
         if (k.barras) k.barras.forEach((b, i) => { b.style.width = (100 * (k.filas[i].valor ?? 0) * sm((t - k.t - 0.25 - i * 0.2) / 0.7)) + "%"; });
       }
       const cam = mundo.camara3d;
@@ -428,8 +447,9 @@ export function crearCapa(mundo) {
         const w = e.el.offsetWidth, h = e.el.offsetHeight;
         const lx = Math.min(1080 - 24 - w, Math.max(24, dx < 0 ? px + dx - w : px + dx));
         const ly = Math.min(1700 - h, Math.max(380, py + dy - h / 2));
-        e.el.style.opacity = a; e.el.style.left = lx + "px"; e.el.style.top = ly + "px";
-        const ex = Math.min(lx + w, Math.max(lx, px)), ey = ly + h / 2;
+        const g = sm(u * 1.6); // la línea se dibuja desde la pieza hasta la etiqueta
+        e.el.style.opacity = a * g; e.el.style.left = lx + "px"; e.el.style.top = ly + "px";
+        const ex = px + (Math.min(lx + w, Math.max(lx, px)) - px) * g, ey = py + (ly + h / 2 - py) * g;
         e.ln.setAttribute("x1", px); e.ln.setAttribute("y1", py); e.ln.setAttribute("x2", ex); e.ln.setAttribute("y2", ey); e.ln.setAttribute("opacity", a);
         e.pt.setAttribute("cx", px); e.pt.setAttribute("cy", py); e.pt.setAttribute("opacity", a);
       }

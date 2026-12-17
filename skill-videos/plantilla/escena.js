@@ -37,6 +37,7 @@ export async function crearEscena(canvas) {
   O.disipador({ pos: [X - 0.38, Y - 0.62, S], escala: 0.8 });
   const chip = O.chip({ pos: [X + 0.35, Y - 0.62, S] });
   A.entrar(chip, { t: 5.5, dur: 0.5, desde: [0, 0.6, 0.3] });
+  A.resaltar(trafo, { t: 7.0, dur: 1.4, color: COLOR.amarillo });
   O.optoacoplador({ pos: [X + 0.02, Y - 0.3, S] });
   O.usb({ pos: [X, Y - 0.82, S], girar: [0, 0, 0] });
 

@@ -9,6 +9,7 @@
 //    A.flotar(obj, { amp: 0.05, vel: 1.4 })                     sube y baja suave, siempre (da vida)
 //    A.separar(obj, { t: 4, dur: 1, dx: 0, dy: 1.2, dz: 0, vuelveEn: 9 })   vista despiezada y vuelve
 //    A.pulso(obj, { t: 5, dur: 1.2, veces: 3 })                 late (se agranda y encoge)
+//    A.resaltar(obj, { t: 3, dur: 1.4 })                        anillo que parpadea alrededor de la pieza que la voz nombra
 //    A.girar(obj, { eje: "z", vel: 1, t: 0, hasta: 99 })        gira
 //    A.fluir({ puntos: [[x,y,z], …], t, dur, n: 8, color })     bolitas que viajan por un cable/tubo (energía, agua, aire)
 //    A.humo({ pos: [x,y,z], t, dur, alto: 2 })                  volutas que suben, se hinchan y se deshacen
@@ -25,9 +26,9 @@ const V3 = (a) => new THREE.Vector3(...a);
 
 export function crearAnim(mundo) {
   const P = (c) => mundo.pintura(c);
-  const blob = (r, color, seg = 24) => {
+  const blob = (r, color, seg = 24, tinta = true) => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.65)), P(color));
-    mundo.marcar(m, "mundo", true); mundo.escena.add(m); m.visible = false;
+    mundo.marcar(m, "mundo", tinta); mundo.escena.add(m); m.visible = false;
     return m;
   };
   const A = {};
@@ -74,6 +75,23 @@ export function crearAnim(mundo) {
     return obj;
   };
 
+  // anillo que parpadea alrededor de una pieza cuando la voz la nombra
+  A.resaltar = (obj, { t = 0, dur = 1.4, color = "#f0a030", veces = 2 } = {}) => {
+    const caja = new THREE.Box3().setFromObject(obj), c = caja.getCenter(new THREE.Vector3()), s = caja.getSize(new THREE.Vector3());
+    const r = Math.max(s.x, s.y) * 0.62 + 0.05;
+    const anillo = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.012, r * 0.03), 8, 72), P(color));
+    mundo.marcar(anillo, "mundo", false); mundo.escena.add(anillo); anillo.visible = false;
+    anillo.position.set(c.x, c.y, caja.max.z + 0.05);
+    mundo.animar((tt) => {
+      const u = (tt - t) / dur;
+      anillo.visible = u > 0 && u < 1;
+      if (!anillo.visible) return;
+      const p = Math.sin(u * Math.PI * veces) ** 2;
+      anillo.scale.setScalar(1 + 0.18 * (1 - u) + 0.1 * p);
+    });
+    return anillo;
+  };
+
   A.girar = (obj, { eje = "z", vel = 1, t = 0, hasta = 1e9 } = {}) => {
     const r0 = obj.rotation[eje];
     mundo.animar((tt) => { obj.rotation[eje] = r0 + vel * clamp(tt - t, 0, hasta - t); });
@@ -106,7 +124,7 @@ export function crearAnim(mundo) {
 
   // volutas blandas: cada bola nace pequeña, sube, se hincha y se encoge hasta desaparecer
   A.humo = ({ pos, t = 0, dur = 99, n = 9, color = "#fbf7ef", radio = 0.2, alto = 2, deriva = 0.4 } = {}) => {
-    const bolas = Array.from({ length: n }, () => blob(radio, color));
+    const bolas = Array.from({ length: n }, () => blob(radio, color, 24, false)); // sin tinta: nubes blandas, no pompas
     mundo.animar((tt) => {
       const vivo = tt >= t && tt <= t + dur;
       bolas.forEach((b, i) => {
