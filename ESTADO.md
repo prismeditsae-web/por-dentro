@@ -63,3 +63,11 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 - **15/12, revisión de los 5 primeros vídeos:** subtítulos con contorno más grueso; etiquetas/tarjetas/planos con letra más grande; render y portada **fuera de Claude** (`generar.sh` paso 4; el 13/12 se perdió un vídeo porque Claude no podía renderizar ~50 min); reglas nuevas en `prompt.md` (planos abiertos, todo apoyado, humo claro, fondo crema, portada con la pieza); más caras en esferas/cilindros y sombra 4096. **Sin probar en la nube**: el render+portada de `generar.sh` se estrena con el vídeo de las 13:15. Sin arreglar: líneas de tinta a trazos en curvas finas.
 - **16/12, «se ve seco»:** luz `papel` más cálida y con más contraste (sol más bajo, sombras frías), brillo/rayos/polvo animados en `index.html`, y `motor/animacion.js` nuevo (entrar, flotar, separar, pulso, girar, fluir, humo, onda, chispas). `prompt.md` exige ≥ 14 animaciones y cámara siempre en movimiento. Probado en la escena de muestra; el primer vídeo en la nube con esto es el de las 10:20.
 - **17/12, más animación:** `A.resaltar`, cifras de las tarjetas que cuentan hacia arriba, línea de la etiqueta que se dibuja, humo sin tinta (nubes, no pompas). `prompt.md`: ≥ 30 animaciones y movimiento en cada plano. También reglas de gancho (según visitas) en `canales/como-se-hace.md`.
+
+## Para Claude: cómo retomar (18/12)
+
+1. Lee este archivo y la memoria del proyecto (`memory/`): estado, cuentas de GitHub, preferencias de Rubén, herramientas.
+2. **GitHub:** subir siempre con el token de `prismeditsae-web` (ver memoria `github-cuentas`); nunca tocar la cuenta de Curiosidades.
+3. Antes de decidir nada sobre temas o formato, mira las visitas: `gh workflow run estadisticas.yml`.
+4. Cambios al motor o a las instrucciones: probar en local con `hyperframes snapshot`/`check`, subir, y revisar el siguiente vídeo real.
+5. No lanzar vídeos de prueba sin que Rubén lo pida (gastan el plan Pro). El reloj diario (10:20 Madrid) ya hace uno al día.
