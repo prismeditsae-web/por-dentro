@@ -15,6 +15,25 @@ ni su guion**, solo el formato.
 - `ciudad` (cuando toque salir a la calle): túnel de lavado, camión de la basura, semáforo, cajero.
 - `cocina`: microondas, tostadora, nevera, batidora, cafetera, olla a presión, horno, campana.
 
+## Qué objeto elegir (18/12): cotidiano, con pregunta y fácil de explicar
+
+Cumple las tres:
+1. **Lo usa casi todo el mundo cada semana** y alguna vez se ha preguntado «¿cómo hace eso?».
+2. **Se explica con UNA idea central y 3–5 piezas** que se ven y se entienden sin saber de electrónica (un muelle, un imán, una bola, el vacío,
+   la presión, una palanca, el calor). Si hace falta explicar un circuito entero o más de 6 piezas, **no**.
+3. **Tiene una paradoja para el gancho**: algo que parece imposible y es cierto («sin motor», «sin fuego», «no gotea», «aguanta 100 kg»).
+
+Evita: sistemas abstractos o invisibles (detectores, redes, protocolos), cosas que solo entiende un técnico y objetos casi iguales a uno ya contado.
+Banco de ideas (el historial manda: no repetir). Entre paréntesis, la idea central:
+- `hogar`: termo (vacío entre dos paredes) · grifo monomando · sifón del lavabo (curva con agua) · pulverizador de limpiador · dispensador de jabón (bomba) ·
+  ascensor (contrapeso) · cremallera (cuñas que engranan) · candado · bombilla LED · ventilador · lámpara de lava (cera y calor) · cinta métrica (muelle en espiral) ·
+  paraguas · bisagra de puerta · reloj de arena · sacacorchos · abrelatas.
+- `cocina`: cafetera italiana (vapor empuja el agua) · batidora · nevera (calor que se lleva el gas) · freidora de aire · cafetera de cápsulas · hervidor eléctrico
+  (se apaga solo por el vapor) · exprimidor · sifón de soda · tapa de bote con aviso · cuchillo afilado (¿por qué corta?) · tupper hermético.
+- `tecnologia`: mando a distancia (infrarrojos que ves con la cámara del móvil) · bolígrafo retráctil (muelle y leva) · teclado (membrana) · linterna ·
+  auriculares (imán y bobina, otra vez el altavoz) · cargador inalámbrico · pendrive · enchufe múltiple con interruptor · pila.
+- `ciudad`: semáforo · paso de peatones con botón · cajero · barrera de parking · fuente.
+
 ## El gancho (lo que más decide si el vídeo se ve; datos del canal, 17/12)
 
 Visitas de los 8 primeros vídeos: cisterna 1.281 · ratón 1.211 · microondas 705 · olla 598 · detector 6 · altavoz 25 · cerradura 36.

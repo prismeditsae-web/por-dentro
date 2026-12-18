@@ -1,6 +1,6 @@
 # Encargo: el vídeo de hoy para `{{CANAL}}` ({{DIA}} {{FECHA}})
 
-**Hoy es {{DIA}}. Familia de objetos de hoy: `{{PILAR}}`** (hogar · tecnologia · cocina; mira el brief). Elige UN objeto
+**Hoy es {{DIA}}. Familia de objetos de hoy: `{{PILAR}}`** (hogar · tecnologia · cocina; mira el brief). Elige UN objeto (**cotidiano, con pregunta y fácil de explicar**: mira «Qué objeto elegir» del brief, con su banco de ideas)
 cotidiano (o máquina o sistema: un dispensador, un túnel de lavado, un camión de la basura…) de esa familia que no esté en el
 historial y explica **cómo es de verdad por dentro y cómo funciona**. Mira en `SKILL.md` lo que se repite en los 4 vídeos
 de referencia (fondo según el tema, ≥ 3 lugares, cortes, plano técnico azul, tarjetas).
