@@ -8,3 +8,4 @@
 - 2026-12-16 — ratón óptico — Lo que hay dentro de tu ratón (y por qué hace fotos a la mesa)
 - 2026-12-17 — tostadora — Lo que hay dentro de tu tostadora (y cómo sabe cuándo soltar)
 - 2026-12-18 — ventilador — Lo que hay dentro de tu ventilador (y por qué no enfría)
+- 2026-12-20 — cafetera italiana — Lo que hay dentro de tu cafetera italiana (y sube sin bomba)
