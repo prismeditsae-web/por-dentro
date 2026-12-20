@@ -79,9 +79,22 @@ if [ -n "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ] && [ -n "$MOTOR" ]; then
     if [ -n "$C" ]; then export HYPERFRAMES_CLI_ENTRY="$C"; fi
   fi
 
-  node "$MOTOR" --request audio_request.json --hyperframes . --out audio_meta.json --only tts \
-    || morir "Gemini no ha podido generar la voz. Mira el error de arriba.
-Si dice que falta la clave, pon GEMINI_API_KEY (gratis en aistudio.google.com)."
+  # Gemini a veces responde 503 («demasiada demanda»): el 19/12 se perdió un vídeo por eso.
+  # Se reintenta con esperas. Antes de cada intento se borra lo anterior, para no dar por buena una voz vieja.
+  ESPERAS=(${ESPERAS_VOZ:-30 60 120})
+  INTENTO=0
+  while :; do
+    rm -f audio_meta.json assets/voice/voz.wav assets/voz.wav assets/transcript.json
+    if node "$MOTOR" --request audio_request.json --hyperframes . --out audio_meta.json --only tts \
+       && node -e 'const v=(JSON.parse(require("fs").readFileSync("audio_meta.json","utf8")).voices||[])[0]; process.exit(v&&v.path&&require("fs").existsSync(v.path)?0:1)'; then
+      break
+    fi
+    [ "$INTENTO" -lt "${#ESPERAS[@]}" ] || morir "Gemini no ha podido generar la voz tras $((INTENTO + 1)) intentos. Mira el error de arriba.
+Si es un 503, espera unos minutos y vuelve a lanzar esto. Si dice que falta la clave, pon GEMINI_API_KEY."
+    aviso "Gemini no ha dado la voz. Espero ${ESPERAS[$INTENTO]} s y lo intento otra vez."
+    sleep "${ESPERAS[$INTENTO]}"
+    INTENTO=$((INTENTO + 1))
+  done
 
   # El motor deja el wav en assets/voice/voz.wav y, con suerte, las palabras.
   # Sale con 2 si hay voz pero no palabras, para transcribir aparte.

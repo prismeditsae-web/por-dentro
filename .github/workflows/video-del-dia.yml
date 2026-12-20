@@ -17,6 +17,9 @@ on:
     # 8:20 UTC en verano: se ponen las dos y el primer paso deja pasar solo la buena.
     - cron: "20 8 * * *"
     - cron: "20 9 * * *"
+    # Segundo intento a las 14:00 de Madrid (12:00 UTC verano, 13:00 invierno): solo hace algo si hoy no se ha subido vídeo.
+    - cron: "0 12 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       idea:
@@ -38,6 +41,8 @@ jobs:
       toca: ${{ steps.mira.outputs.toca }}
     steps:
       - id: mira
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           OFF=$(TZ=Europe/Madrid date +%z)
           EVENTO="${{ github.event_name }}"
@@ -46,6 +51,13 @@ jobs:
           if [ "$EVENTO" != "schedule" ]; then TOCA=si
           elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "20 9 * * *" ]; then TOCA=si
           elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "20 8 * * *" ]; then TOCA=si
+          fi
+          # Segundo intento: solo si hoy (en Madrid) no se ha apuntado ninguna subida.
+          if { [ "$OFF" = "+0100" ] && [ "$RELOJ" = "0 13 * * *" ]; } || { [ "$OFF" = "+0200" ] && [ "$RELOJ" = "0 12 * * *" ]; }; then
+            DESDE="$(TZ=Europe/Madrid date +%Y-%m-%dT00:00:00%:z)"
+            SUBIDAS=$(gh api -X GET "repos/${{ github.repository }}/commits" -f path=skill-videos/automatizacion/canales/como-se-hace-programados.json -f since="$DESDE" --jq length)
+            echo "Subidas apuntadas hoy: $SUBIDAS"
+            if [ "$SUBIDAS" = "0" ]; then TOCA=si; fi
           fi
           echo "Madrid $OFF, reloj '$RELOJ', evento $EVENTO -> $TOCA"
           echo "toca=$TOCA" >> "$GITHUB_OUTPUT"

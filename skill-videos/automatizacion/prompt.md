@@ -22,6 +22,8 @@ bash ~/.claude/skills/skill-videos/automatizacion/voz.sh
 ```
 
 Deja `assets/voz.wav` y `assets/transcript.json`. **No ejecutes `hyperframes transcribe` después.**
+Lánzalo **con el tiempo límite de la orden al máximo (10 min)**: reintenta solo si Gemini está saturado. Si aun así falla con un 503,
+espera unos minutos y vuelve a lanzarlo (hasta 3 veces) antes de rendirte.
 
 - Gemini va a **2,75–3,1 palabras/s**. El vídeo dura **75–95 s**, así que `guion.txt` tiene **215–270 palabras**.
   Si el script avisa de que la voz queda fuera de 75–95 s, ajusta el guion y repite.

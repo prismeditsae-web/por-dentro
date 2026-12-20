@@ -71,3 +71,7 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 3. Antes de decidir nada sobre temas o formato, mira las visitas: `gh workflow run estadisticas.yml`.
 4. Cambios al motor o a las instrucciones: probar en local con `hyperframes snapshot`/`check`, subir, y revisar el siguiente vídeo real.
 5. No lanzar vídeos de prueba sin que Rubén lo pida (gastan el plan Pro). El reloj diario (10:20 Madrid) ya hace uno al día.
+
+## 20/12
+
+- El vídeo del 19/12 (bolígrafo retráctil) se perdió por un 503 de la voz de Gemini. Ahora `voz.sh` reintenta con esperas y el workflow tiene un **segundo intento a las 14:00 de Madrid** (solo si ese día no se ha apuntado ninguna subida en `como-se-hace-programados.json`). El segundo intento está sin probar en la nube. El bolígrafo no se ha recuperado (no lo pidió).
