@@ -31,7 +31,8 @@ Lo que se repite en todos (esa es la receta):
 1. **Objeto y datos.** Elige el objeto (brief + familia de hoy + historial). Busca con WebSearch cómo es por dentro y 5–8
    cifras comprobables (tensión, potencia, frecuencia, medidas, año). Apunta cada dato y su fuente en `guion.md`.
 2. **Guion** (`guion.txt`, 215–270 palabras): gancho ≤ 6 palabras → objeto por fuera → lo abres → pieza a pieza
-   (nombre real + qué hace + una cifra) → comparación cotidiana → remate que enlaza con el gancho. Luego
+   (qué hace + su nombre; máximo 5 piezas y 2 cifras en total) → comparación cotidiana → remate que enlaza con el gancho.
+   Lo tiene que entender alguien de 10 años: el truco primero con una comparación de casa, sin tecnicismos ni unidades raras. Luego
    `bash ~/.claude/skills/skill-videos/automatizacion/voz.sh`.
 3. **Plan** (`plan.md`): tabla con segundo (de `transcript.json`), plano, pieza, etiqueta/tarjeta, sonido. Un plano cada 2–4 s.
 4. **Montaje** en `escena.js` (mira abajo) + `claves.json` + `node subtitulos.mjs` + `sfx.json`/`node sfx.mjs`.

@@ -48,10 +48,27 @@ imposible-pero-cierto. 5) **La `clave` de la portada es esa paradoja** («NO SE 
 6) Elige objetos que la gente usa a diario y de los que se ha preguntado algo, no sistemas abstractos. 7) Cierra con «sigue el canal para ver el próximo
 objeto por dentro» (una frase corta antes del remate), porque casi nadie se suscribe.
 
+## Que lo entienda todo el mundo (20/12, lo pidió Rubén: «hay cosas que ni yo entiendo»)
+
+Escribe para alguien de 10 años que nunca ha pensado en cómo funciona. **Si hay que saber algo de antes para entender una frase, la frase está mal.**
+
+1. **Primero el truco, en una frase y con una comparación de casa** («el vapor empuja el agua hacia arriba, como cuando soplas por una pajita
+   metida en un vaso»). Después las piezas. Al final se repite el truco.
+2. **Primero qué hace, luego cómo se llama**: «un tubo que llega hasta el fondo», «una pequeña tapa que se abre si hay peligro: la válvula de seguridad».
+   Ningún nombre técnico sin explicar. Si el nombre no ayuda, no se dice.
+3. **Cada paso lleva su porqué** y enlaza con el anterior: «el agua se calienta → sale vapor → el vapor no cabe → empuja el agua → el agua solo puede
+   subir por el tubo». Nada de saltos.
+4. **Máximo 5 piezas nombradas** y ninguna se menciona antes de enseñarla y presentarla.
+5. **Máximo 2 cifras en todo el guion**, y solo si se entienden solas o con una comparación. **Prohibido** soltar unidades raras (bares, hercios,
+   ohmios, julios…): di «aprieta seis veces menos que una máquina de bar».
+6. Frases cortas, palabras de la calle, una idea por frase.
+7. **El momento clave (el truco en marcha) se enseña despacio**, 6–8 s, con el interior a la vista y flechas o bolitas que siguen el recorrido.
+8. **Repaso antes de dar el guion por bueno:** léelo como si no supieras nada y marca cada palabra o salto que no se entienda. Reescríbelo hasta que no quede ninguno.
+
 ## Qué hace buen un vídeo
 
 - **Gancho en ≤ 6 palabras** (según las reglas de arriba).
-- El objeto **tal como es**, pieza a pieza, con el **nombre real** de cada pieza y **una cifra comprobable** por pieza.
+- El objeto **tal como es**, pieza a pieza: qué hace cada una y luego su nombre. Sin una cifra por pieza (ver arriba).
 - **Un porqué que sorprenda** (por qué el cargador enchufado casi no gasta, por qué el microondas no calienta el plato…).
 - **Comparación con algo cotidiano** al final (energía de un año de cargador = menos de una hora de microondas).
 - **Final en bucle**: la última frase enlaza con la primera. La pregunta para comentar va en la descripción.

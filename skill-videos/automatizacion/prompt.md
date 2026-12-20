@@ -28,6 +28,8 @@ espera unos minutos y vuelve a lanzarlo (hasta 3 veces) antes de rendirte.
 - Gemini va a **2,75–3,1 palabras/s**. El vídeo dura **75–95 s**, así que `guion.txt` tiene **215–270 palabras**.
   Si el script avisa de que la voz queda fuera de 75–95 s, ajusta el guion y repite.
 - `guion.txt` es solo lo que se dice, literal: sin acotaciones ni etiquetas. **Pocas comas** (cada una es una pausa).
+- **Que se entienda sin saber nada** (mira «Que lo entienda todo el mundo» en el brief; manda sobre cualquier otra regla del guion): el truco
+  primero y con una comparación de casa, qué hace antes que cómo se llama, máximo 5 piezas y 2 cifras, nada de unidades raras.
 - Tono: de tú, cercano, con datos concretos y comprobados (usa WebSearch/WebFetch para cifras: tensiones, potencias,
   frecuencias, años). Nada inventado. Si dudas de una cifra, redondea o no la pongas.
 

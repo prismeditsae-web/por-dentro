@@ -75,3 +75,4 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 ## 20/12
 
 - El vídeo del 19/12 (bolígrafo retráctil) se perdió por un 503 de la voz de Gemini. Ahora `voz.sh` reintenta con esperas y el workflow tiene un **segundo intento a las 14:00 de Madrid** (solo si ese día no se ha apuntado ninguna subida en `como-se-hace-programados.json`). El segundo intento está sin probar en la nube. El bolígrafo no se ha recuperado (no lo pidió).
+- **20/12, visto el de la cafetera:** animación y modelos, **perfectos (no tocar)**. Fallo: el guion no se entendía. Regla nueva «Que lo entienda todo el mundo» en el brief.
