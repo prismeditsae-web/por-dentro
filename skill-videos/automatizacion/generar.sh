@@ -37,6 +37,9 @@ MODELO="${CLAUDE_MODEL:-claude-sonnet-5-5}"
 VUELTAS="${MAX_TURNS:-300}"
 MODO_PERMISOS="${MODO_PERMISOS:-acceptEdits}"
 IDEA="${IDEA:-}"
+# Estilo del vídeo: 2d (desde el 21/12, motor2d) o 3d (el anterior, con HyperFrames y three.js).
+ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
+MOTOR2D="$SKILL/motor2d"
 # El tema que deja fijado Rubén para el próximo vídeo (dia.sh lo borra cuando sale bien).
 IDEA_FIJA="$AQUI/canales/$CANAL-idea.md"
 if [ -z "$IDEA" ] && [ -s "$IDEA_FIJA" ]; then IDEA="$(cat "$IDEA_FIJA")"; fi
@@ -83,21 +86,31 @@ fi
 # --- 1. La carpeta del vídeo, ya en vertical y con la plantilla encima --------
 aviso "Creando el proyecto en $PROYECTO"
 mkdir -p "$PADRE"
-(cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
-cp -r "$SKILL/plantilla/." "$PROYECTO/"
-[ -f "$PROYECTO/escena.js" ] || morir "La plantilla no se ha copiado bien en $PROYECTO."
+if [ "$ESTILO_VIDEO" = "2d" ]; then
+  mkdir -p "$PROYECTO/voz"
+  cp "$MOTOR2D/plantillas/escena.html" "$PROYECTO/escena.html"
+  echo '{ "musica": "chillwave-2", "musica_db": -22, "sfx_db": -10, "voz_fx": "natural" }' > "$PROYECTO/estilo.json"
+  [ -f "$PROYECTO/escena.html" ] || morir "La plantilla 2D no se ha copiado bien en $PROYECTO."
+else
+  (cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
+  cp -r "$SKILL/plantilla/." "$PROYECTO/"
+  [ -f "$PROYECTO/escena.js" ] || morir "La plantilla no se ha copiado bien en $PROYECTO."
+fi
 
 # --- 2. El encargo -----------------------------------------------------------
 # Se junta el guion de trabajo (prompt.md) con el brief del canal y con los temas
 # que ya se han contado, para que no repita.
 ENCARGO="$PROYECTO/encargo.md"
+PROMPT=prompt.md; [ "$ESTILO_VIDEO" = "2d" ] && PROMPT=prompt2d.md
 {
   sed -e "s|{{CANAL}}|$CANAL|g" \
       -e "s|{{FECHA}}|$FECHA|g" \
       -e "s|{{DIA}}|$DIA|g" \
       -e "s|{{PILAR}}|$PILAR|g" \
       -e "s|{{HISTORIAL}}|$HISTORIAL|g" \
-      "$AQUI/prompt.md"
+      -e "s|{{MOTOR2D}}|$MOTOR2D|g" \
+      -e "s|{{AQUI}}|$AQUI|g" \
+      "$AQUI/$PROMPT"
   echo
   echo "---"
   echo
@@ -148,7 +161,7 @@ set +e
   --model "$MODELO" \
   --max-turns "$VUELTAS" \
   --permission-mode "$MODO_PERMISOS" \
-  --add-dir "$SKILL_INSTALADA" "$AQUI/canales" "$CANALES_REAL" \
+  --add-dir "$SKILL_INSTALADA" "$MOTOR2D" "$AQUI/canales" "$CANALES_REAL" \
   --allowedTools "${PERMISOS[@]}" \
   --verbose 2>&1 | tee claude.log
 SALIO=${PIPESTATUS[0]}
@@ -158,12 +171,25 @@ set -e
 # --- 4. Render y portada, fuera de Claude -----------------------------------
 # Claude no puede renderizar: sus órdenes se cortan a los pocos minutos y el render
 # tarda ~50 min (el 13/12 se perdió un vídeo por eso). Lo hace este script, sin límite.
+if [ "$ESTILO_VIDEO" = "2d" ]; then
+  for F in escena.html voz/voz.wav voz/timeline.json voz/timeline.js resumen.json; do
+    [ -f "$PROYECTO/$F" ] || morir "Falta $F: Claude no dejó el vídeo montado. Mira claude.log."
+  done
+  if [ ! -f "$PROYECTO/video.mp4" ]; then
+    aviso "Comprobando anclas"
+    node "$MOTOR2D/scripts/render.mjs" "$PROYECTO" comprobar || morir "Hay anclas perdidas (una palabra de la escena no está en la voz). Mira claude.log."
+    aviso "Render 2D (1080x1920, 30 fps)"
+    node "$MOTOR2D/scripts/render.mjs" "$PROYECTO" video --calidad final --fps 30 --mb 2 || morir "El render ha fallado."
+    cp "$PROYECTO/resultados/video-final.mp4" "$PROYECTO/video.mp4"
+  fi
+else
 for F in index.html escena.js assets/voz.wav assets/transcript.json resumen.json; do
   [ -f "$PROYECTO/$F" ] || morir "Falta $F: Claude no dejó el vídeo montado. Mira claude.log."
 done
 if [ ! -f "$PROYECTO/video.mp4" ]; then
   aviso "Render (30 fps). Tarda unos 50 min."
   (cd "$PROYECTO" && npx --yes hyperframes render --fps 30 -o video.mp4) || morir "El render ha fallado."
+fi
 fi
 [ -f "$PROYECTO/video.mp4" ] || morir "No hay video.mp4 en $PROYECTO tras el render."
 
@@ -186,6 +212,7 @@ W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 
 H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$PROYECTO/video.mp4")
 aviso "Vídeo listo: $PROYECTO/video.mp4 — ${W}×${H}, $(printf '%.1f' "$D") s"
 [ "$W" = 1080 ] && [ "$H" = 1920 ] || morir "No mide 1080×1920 (mide ${W}×${H})."
-awk -v d="$D" 'BEGIN{ exit !(d >= 70 && d <= 100) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 71 y 99."
+MIN=70; MAX=100; [ "$ESTILO_VIDEO" = "2d" ] && { MIN=35; MAX=65; }
+awk -v d="$D" -v a="$MIN" -v b="$MAX" 'BEGIN{ exit !(d >= a && d <= b) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre $MIN y $MAX."
 
 aviso "Hecho. El vídeo está en $PROYECTO/video.mp4"

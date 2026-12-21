@@ -2,11 +2,10 @@
 
 ## Qué es
 
-Vídeos verticales de **75–95 s** que enseñan **cómo es de verdad por dentro un objeto cotidiano** y cómo funciona
+Vídeos verticales de **45–60 s** que enseñan **cómo es de verdad por dentro un objeto cotidiano** y cómo funciona
 (cargador, dispensador de agua, túnel de lavado, camión de la basura, microondas, nevera, ascensor…: objetos pequeños **y
-máquinas grandes**). Ilustración 3D con tinta y grano de papel, fondo según el tema (papel crema, habitación, calle), etiquetas con línea a cada pieza, tarjetas de datos con ondas, subtítulos arriba con la
-palabra clave de color. Estética copiada de 4 vídeos de referencia (cargador, dispensador de agua, túnel de lavado, camión de la basura); **no se copian sus textos
-ni su guion**, solo el formato.
+máquinas grandes**). **Desde el 21/12: ilustración 2D animada** (dibujo vectorial en corte, fondo oscuro con un color de acento, cámara que entra al detalle, etiquetas cortas, flechas y
+partículas que siguen el recorrido, lupa, subtítulos con la palabra clave de color), hecha con el motor `motor2d`. Antes era 3D (los vídeos del 9 al 20/12).
 
 ## Las 3 familias (una por día, rotan solas)
 

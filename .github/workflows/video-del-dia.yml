@@ -92,6 +92,14 @@ jobs:
           hyperframes --version && claude --version
           hyperframes browser ensure
 
+      - name: Motor 2D (Playwright con su Chromium, numpy y scipy para la música)
+        run: |
+          cd skill-videos/motor2d
+          npm init -y >/dev/null
+          npm install playwright --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet numpy scipy
+
       - name: Las skills, donde las busca Claude
         run: |
           mkdir -p ~/.claude/skills
@@ -169,5 +177,8 @@ jobs:
             salida/**/portada.jpg
             salida/**/resumen.json
             salida/**/guion.*
+            salida/**/voz.txt
+            salida/**/escena.html
+            salida/**/resultados/hoja.jpg
             salida/**/plan.md
             salida/**/claude.log

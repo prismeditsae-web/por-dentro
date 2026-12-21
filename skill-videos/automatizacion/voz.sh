@@ -139,7 +139,7 @@ fi
 
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav)
 printf '\n==> Voz lista: assets/voz.wav — %.1f s\n' "$D"
-awk -v d="$D" 'BEGIN{
-  if (d >= 75 && d <= 95) printf "    Entra en los 75-95 s que pide el canal.\n";
-  else printf "    AVISO: dura %.1f s y tiene que durar entre 75 y 95. Ajusta el guion y vuelve a lanzar esto.\n", d;
+awk -v d="$D" -v MIN="${VOZ_MIN:-40}" -v MAX="${VOZ_MAX:-62}" 'BEGIN{
+  if (d >= MIN && d <= MAX) printf "    Entra en los %d-%d s que pide el canal.\n", MIN, MAX;
+  else printf "    AVISO: dura %.1f s y tiene que durar entre %d y %d. Ajusta el guion y vuelve a lanzar esto.\n", d, MIN, MAX;
 }'

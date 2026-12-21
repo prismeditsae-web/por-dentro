@@ -76,3 +76,11 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 
 - El vídeo del 19/12 (bolígrafo retráctil) se perdió por un 503 de la voz de Gemini. Ahora `voz.sh` reintenta con esperas y el workflow tiene un **segundo intento a las 14:00 de Madrid** (solo si ese día no se ha apuntado ninguna subida en `como-se-hace-programados.json`). El segundo intento está sin probar en la nube. El bolígrafo no se ha recuperado (no lo pidió).
 - **20/12, visto el de la cafetera:** animación y modelos, **perfectos (no tocar)**. Fallo: el guion no se entendía. Regla nueva «Que lo entienda todo el mundo» en el brief.
+
+## 21/12: el canal pasa a 2D (decisión de Rubén)
+
+- Motivo: vio la skill «videos-explicativos-claude» (Viegas Estudio, zip en Descargas) y quiere vídeos **2D** con **voz de Gemini** y **sin aprobar el guion**.
+- Motor nuevo en `skill-videos/motor2d/` (copia de esa skill: `motor/explica.js`, `scripts/render.mjs`, referencias, música y efectos propios, 3 ejemplos). El 3D antiguo sigue en `skill-videos/plantilla/` y se puede volver a usar con `ESTILO_VIDEO=3d`.
+- Flujo: `generar.sh` (2D por defecto) → Claude escribe `voz.txt` y `escena.html` con `prompt2d.md` → `voz2d.sh` (Gemini con reintentos; `voz_gemini.py` pasa las palabras al formato del motor) → el script comprueba anclas, renderiza con `render.mjs ... --calidad final --fps 30 --mb 2` y copia a `video.mp4`.
+- Duración nueva: **45–60 s** (130–170 palabras); comprobación 35–65 s.
+- Probado en local: render del ejemplo del cristal (35 s en 61 s, 1080x1920) y la conversión de voz. **Sin probar en la nube**: el primer vídeo 2D será el de las 10:20 del 21/12 (si falla, segundo intento a las 14:00). Si falla, mirar `claude.log` y el paso «Motor 2D» del workflow (Playwright/Chromium).
