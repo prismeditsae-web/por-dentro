@@ -10,3 +10,4 @@
 - 2026-12-18 — ventilador — Lo que hay dentro de tu ventilador (y por qué no enfría)
 - 2026-12-20 — cafetera italiana — Lo que hay dentro de tu cafetera italiana (y sube sin bomba)
 - 2026-12-21 — termo — Por qué tu termo mantiene el café caliente con nada
+- 2026-12-21 — lámpara de lava — Por qué tu lámpara de lava se mueve sin motor
