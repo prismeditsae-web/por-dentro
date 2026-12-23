@@ -12,3 +12,4 @@
 - 2026-12-21 — termo — Por qué tu termo mantiene el café caliente con nada
 - 2026-12-21 — lámpara de lava — Por qué tu lámpara de lava se mueve sin motor
 - 2026-12-22 — bolígrafo retráctil — Por qué tu bolígrafo sabe cuándo sacar y esconder la punta
+- 2026-12-23 — hervidor eléctrico — Por qué tu hervidor se apaga solo sin ningún cerebro
