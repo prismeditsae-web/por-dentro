@@ -13,3 +13,4 @@
 - 2026-12-21 — lámpara de lava — Por qué tu lámpara de lava se mueve sin motor
 - 2026-12-22 — bolígrafo retráctil — Por qué tu bolígrafo sabe cuándo sacar y esconder la punta
 - 2026-12-23 — hervidor eléctrico — Por qué tu hervidor se apaga solo sin ningún cerebro
+- 2026-12-24 — dispensador de jabón — Por qué tu dispensador de jabón sube el jabón sin motor
