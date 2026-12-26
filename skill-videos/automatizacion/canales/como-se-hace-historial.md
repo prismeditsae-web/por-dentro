@@ -15,3 +15,4 @@
 - 2026-12-23 — hervidor eléctrico — Por qué tu hervidor se apaga solo sin ningún cerebro
 - 2026-12-24 — dispensador de jabón — Por qué tu dispensador de jabón sube el jabón sin motor
 - 2026-12-25 — mando a distancia — Por qué tu mando a distancia lanza una luz que no ves
+- 2026-12-26 — nevera — Por qué tu nevera no fabrica frío (y qué hace en realidad)
