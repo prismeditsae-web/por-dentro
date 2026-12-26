@@ -85,6 +85,6 @@ capa 2D tiene `medidor` y `plano` (cianotipo). Receta completa en `skill-videos/
 - Duración nueva: **45–60 s** (130–170 palabras); comprobación 35–65 s.
 - Probado en local: render del ejemplo del cristal (35 s en 61 s, 1080x1920) y la conversión de voz. **Sin probar en la nube**: el primer vídeo 2D será el de las 10:20 del 21/12 (si falla, segundo intento a las 14:00). Si falla, mirar `claude.log` y el paso «Motor 2D» del workflow (Playwright/Chromium).
 
-## 26/12: contenido nuevo, «¿Para qué sirve ese detalle?»
+## 26/12 (después)
 
-Sustituye a «el objeto por dentro» (Rubén pidió cambiarlo por una sola idea). Un detalle cotidiano por vídeo, 35–48 s, respuesta comprobada con fuente (ojo a los mitos). Cambiados el brief, `prompt2d.md`, `voz2d.sh` y el margen de duración de `generar.sh`. Sigue en 2D, mismo reloj y horario. Comparar visitas con la base anterior (≈1.000–1.300 por vídeo).
+Se probó a cambiar a «¿Para qué sirve ese detalle?» y se deshizo el mismo día antes de que saliera ningún vídeo: el formato está muy repetido en YouTube. El canal sigue con **«cómo es por dentro»** (2D, 45–60 s).

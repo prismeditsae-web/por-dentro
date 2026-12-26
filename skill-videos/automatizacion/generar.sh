@@ -212,7 +212,7 @@ W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 
 H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$PROYECTO/video.mp4")
 aviso "Vídeo listo: $PROYECTO/video.mp4 — ${W}×${H}, $(printf '%.1f' "$D") s"
 [ "$W" = 1080 ] && [ "$H" = 1920 ] || morir "No mide 1080×1920 (mide ${W}×${H})."
-MIN=70; MAX=100; [ "$ESTILO_VIDEO" = "2d" ] && { MIN=30; MAX=60; }
+MIN=70; MAX=100; [ "$ESTILO_VIDEO" = "2d" ] && { MIN=35; MAX=65; }
 awk -v d="$D" -v a="$MIN" -v b="$MAX" 'BEGIN{ exit !(d >= a && d <= b) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre $MIN y $MAX."
 
 aviso "Hecho. El vídeo está en $PROYECTO/video.mp4"

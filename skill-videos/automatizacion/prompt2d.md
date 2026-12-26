@@ -1,8 +1,8 @@
 # Encargo: el vídeo de hoy para `{{CANAL}}` ({{DIA}} {{FECHA}})
 
-**Hoy es {{DIA}}. Familia de objetos de hoy: `{{PILAR}}`** (hogar · tecnologia · cocina; mira el brief). El canal va de **«¿Para qué sirve ese
-detalle?»**: elige UN detalle de un objeto cotidiano que casi todos han visto y casi nadie sabe para qué sirve (mira «Qué detalle elegir» del brief y su
-banco de ideas), que no esté en el historial, y **comprueba la respuesta con una fuente fiable antes de escribir nada**. Explica solo ese detalle.
+**Hoy es {{DIA}}. Familia de objetos de hoy: `{{PILAR}}`** (hogar · tecnologia · cocina; mira el brief). Elige UN objeto
+**cotidiano, con pregunta y fácil de explicar** (mira «Qué objeto elegir» del brief, con su banco de ideas) que no esté en el
+historial, y explica **cómo es de verdad por dentro y por qué funciona**.
 
 Vas a hacer un vídeo vertical **explicativo 2D** (ilustración vectorial animada en una página HTML) con el motor que tienes en
 `{{MOTOR2D}}` (lo llamaremos `<motor2d>`). Es una página con un mundo SVG de 1080×1920 que se dibuja para cualquier segundo
@@ -22,12 +22,12 @@ Ya estás **dentro de la carpeta del proyecto**. Tiene `escena.html` (plantilla 
 
 ## Los pasos (nadie te mira: no preguntes nada ni esperes aprobaciones)
 
-1. **Guion → `voz.txt`** (solo lo que se dice, literal, sin acotaciones). **100–135 palabras (≈ 35–48 s con la voz de Gemini a 2,8–3 palabras/s).**
+1. **Guion → `voz.txt`** (solo lo que se dice, literal, sin acotaciones). **130–170 palabras (≈ 45–60 s con la voz de Gemini a 2,8–3 palabras/s).**
    Apunta cada dato y su fuente en `guion.md` (busca con WebSearch/WebFetch; lo que no puedas comprobar, se redondea o se quita).
-   Escribe 3 ganchos, elige el mejor y ponlo de primera frase. Estructura: gancho señalando el detalle → qué pasaría sin él → para qué sirve, en 2–3 pasos → un remate que sorprenda
+   Escribe 3 ganchos, elige el mejor y ponlo de primera frase. Estructura: gancho → contexto → el mecanismo en 2–4 pasos → el giro
    → cierre que vuelve al gancho. Frases de 6–12 palabras. **Pocas comas** (cada una es una pausa).
 2. **Voz:** `bash {{AQUI}}/voz2d.sh` (con el tiempo límite de la orden al máximo, 10 min). Genera la voz con Gemini, reintenta sola si
-   Gemini está saturado y deja `voz/voz.wav`, `voz/timeline.json` y `voz/timeline.js`. Si dice que dura fuera de 34–52 s, ajusta
+   Gemini está saturado y deja `voz/voz.wav`, `voz/timeline.json` y `voz/timeline.js`. Si dice que dura fuera de 40–62 s, ajusta
    `voz.txt` y repite. **No ejecutes whisper ni `hyperframes`.** Si tras 3 intentos sigue sin salir la voz, para y cuéntalo.
 3. **La escena → `escena.html`** (parte de la plantilla que ya hay). Dibuja **el objeto real en sección** (corte transversal) con sus
    piezas reales, cada idea entra **en su palabra** (`X.en('palabra')`, con `X.debe`), cámara siempre viva, etiquetas cortas (1–3 palabras),
@@ -47,7 +47,7 @@ Ya estás **dentro de la carpeta del proyecto**. Tiene `escena.html` (plantilla 
 ## Que lo entienda todo el mundo (manda sobre cualquier otra regla del guion)
 
 Mira «Que lo entienda todo el mundo» del brief: lo tiene que entender alguien de 10 años. **El truco primero, con una comparación de casa;
-qué hace cada pieza antes que cómo se llama; máximo 3 piezas y 2 cifras; nada de unidades raras; cada paso con su porqué; el momento clave, despacio**
+qué hace cada pieza antes que cómo se llama; máximo 5 piezas y 2 cifras; nada de unidades raras; cada paso con su porqué; el momento clave, despacio**
 (6–8 s con el interior a la vista y bolitas o flechas que siguen el recorrido). Antes de dar el guion por bueno, léelo como si no supieras nada y
 reescribe lo que no se entienda.
 
@@ -87,11 +87,11 @@ ni el último**. Compruébalo con `node <motor2d>/scripts/render.mjs . frame <se
 
 ```json
 {
-  "titulo": "El agujero de tu boli no es un adorno",
-  "descripcion": "Si alguien se traga el capuchón, por ahí puede pasar el aire.\n¿Qué otro detalle quieres que expliquemos?",
-  "etiquetas": ["para qué sirve", "bolígrafo", "curiosidades"],
-  "hashtags": ["#shorts", "#curiosidades", "#comofunciona", "#ciencia"],
-  "portada": { "gancho": "¿Agujero en el boli?", "clave": "NO ES ADORNO", "segundo": 12.0 },
+  "titulo": "Por qué tu cafetera italiana sube el agua sin bomba",
+  "descripcion": "El vapor empuja el agua hacia arriba por un tubito.\n¿Qué objeto quieres ver por dentro?",
+  "etiquetas": ["cómo funciona", "cafetera", "física"],
+  "hashtags": ["#shorts", "#comofunciona", "#ciencia", "#cocina"],
+  "portada": { "gancho": "¿Cafetera sin bomba?", "clave": "SOLO VAPOR", "segundo": 24.0 },
   "forma": "C",
   "pilar": "cocina"
 }
