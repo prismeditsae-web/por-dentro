@@ -17,3 +17,4 @@
 - 2026-12-25 — mando a distancia — Por qué tu mando a distancia lanza una luz que no ves
 - 2026-12-26 — nevera — Por qué tu nevera no fabrica frío (y qué hace en realidad)
 - 2026-12-27 — cinta métrica — Por qué tu cinta métrica se aguanta recta en el aire
+- 2026-12-28 — cargador inalámbrico — Por qué tu cargador inalámbrico pasa electricidad por el aire
