@@ -18,3 +18,4 @@
 - 2026-12-26 — nevera — Por qué tu nevera no fabrica frío (y qué hace en realidad)
 - 2026-12-27 — cinta métrica — Por qué tu cinta métrica se aguanta recta en el aire
 - 2026-12-28 — cargador inalámbrico — Por qué tu cargador inalámbrico pasa electricidad por el aire
+- 2026-12-28 — auriculares con cancelación de ruido — Por qué tus auriculares apagan el ruido con más ruido
