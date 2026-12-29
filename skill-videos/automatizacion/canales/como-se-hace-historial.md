@@ -19,3 +19,4 @@
 - 2026-12-27 — cinta métrica — Por qué tu cinta métrica se aguanta recta en el aire
 - 2026-12-28 — cargador inalámbrico — Por qué tu cargador inalámbrico pasa electricidad por el aire
 - 2026-12-28 — auriculares con cancelación de ruido — Por qué tus auriculares apagan el ruido con más ruido
+- 2026-12-29 — freidora de aire — Por qué tu freidora de aire no fríe nada (y sale crujiente)
