@@ -22,3 +22,4 @@
 - 2026-12-29 — freidora de aire — Por qué tu freidora de aire no fríe nada (y sale crujiente)
 - 2026-12-29 — tarro de conservas — Por qué tu tarro de conservas se cierra solo con aire
 - 2026-12-30 — pulverizador de gatillo — Por qué tu pulverizador hace niebla sin gas
+- 2026-12-30 — cremallera — Por qué tu cremallera cierra sin pegamento ni imán
