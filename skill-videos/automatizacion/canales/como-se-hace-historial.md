@@ -24,3 +24,4 @@
 - 2026-12-30 — pulverizador de gatillo — Por qué tu pulverizador hace niebla sin gas
 - 2026-12-30 — cremallera — Por qué tu cremallera cierra sin pegamento ni imán
 - 2026-12-31 — teclado de membrana — Por qué tu teclado sabe qué tecla pulsas sin un cable por tecla
+- 2027-01-01 — sifón de soda — Por qué tu sifón guarda burbujas invisibles en el agua
